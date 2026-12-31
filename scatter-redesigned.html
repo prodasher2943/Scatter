@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#151815">
+<title>Scatter</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --night:#131e38; --slate:#1d2b4c; --line:#33436b; --moon:#eef1f8; --mist:#9ba8c8;
+  --torch:#ffc46b; --alert:#ff9c8f;
+  --display:'Bricolage Grotesque',system-ui,sans-serif; --body:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--night);color:var(--moon);font:16px/1.5 var(--body)}
+[hidden]{display:none!important}
+.screen{display:none;flex-direction:column;max-width:440px;min-height:100vh;min-height:100dvh;margin:0 auto;
+  padding:calc(20px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));position:relative}
+.screen.on{display:flex}
+h1,h2{font-family:var(--display);margin:0;letter-spacing:-.025em;line-height:1.05}
+h1{font-size:clamp(56px,19vw,80px);font-weight:800}
+h2{font-size:34px;font-weight:700}
+p{margin:0;color:var(--mist)}
+.push{margin-top:auto}
+
+/* the torch beam on the first screen */
+#login{overflow:hidden}
+.beam{position:absolute;left:50%;top:-30px;width:150%;height:62%;translate:-50% 0;pointer-events:none;
+  background:conic-gradient(from 145deg at 50% 0,transparent 0,rgba(255,196,107,.02) 4deg,rgba(255,196,107,.24) 35deg,rgba(255,196,107,.02) 66deg,transparent 70deg);
+  -webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent);
+  transform-origin:50% 0;animation:sweep 2.2s cubic-bezier(.3,.7,.2,1) both}
+@keyframes sweep{from{transform:rotate(26deg);opacity:0}30%{opacity:1}to{transform:rotate(0)}}
+.hero{position:relative;margin:auto 0;padding:56px 0 32px}
+.hero p{font-size:18px;margin-top:14px;max-width:20em}
+
+label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.field{width:100%;height:58px;padding:0 18px;border-radius:16px;border:1px solid var(--line);
+  background:var(--slate);color:var(--moon);font:500 18px var(--body);outline:none}
+.field:focus{border-color:var(--torch)}
+button{font:700 17px var(--body);height:58px;width:100%;border:0;border-radius:29px;cursor:pointer;
+  background:var(--torch);color:#2a1b02;margin-top:12px;transition:transform .12s,opacity .2s}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.4;cursor:default}
+button.ghost{background:transparent;color:var(--moon);border:1px solid var(--line)}
+button.text{background:none;color:var(--mist);width:auto;height:44px;margin:0;padding:0;font-weight:600}
+:focus-visible{outline:2px solid var(--torch);outline-offset:3px}
+
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.brand{font:800 20px var(--display)}
+
+/* six-digit code */
+.codebox{position:relative;display:grid;grid-template-columns:repeat(3,1fr) 8px repeat(3,1fr);gap:6px}
+.codebox span{height:62px;border-radius:14px;border:1px solid var(--line);background:var(--slate);
+  display:grid;place-items:center;font:700 28px var(--display)}
+.codebox i{display:block}
+.codebox input{position:absolute;inset:0;width:100%;opacity:0;font-size:16px;border:0}
+.codebox input:focus~span.next{border-color:var(--torch);box-shadow:0 0 0 3px rgba(255,196,107,.18)}
+.or{display:flex;align-items:center;gap:14px;color:var(--mist);margin:32px 0;font-size:14px}
+.or::before,.or::after{content:'';height:1px;background:var(--line);flex:1}
+.msg{color:var(--alert);min-height:24px;margin-top:12px;font-size:15px}
+
+/* lobby */
+#codeBtn{height:auto;background:none;color:var(--moon);text-align:left;border-radius:8px;margin:0;padding:0;
+  font:800 clamp(52px,17vw,70px)/1.1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+#codeHint{font-size:14px}
+#shareBtn{margin-top:16px}
+.count{display:flex;justify-content:space-between;align-items:baseline;margin:36px 0 6px}
+.count h2{font-size:22px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:14px;min-height:64px;border-bottom:1px solid rgba(155,168,200,.16)}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 18px var(--display);color:#131e38}
+li b{flex:1;min-width:0;font-weight:600;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+li small{color:var(--mist);font-size:13px}
+li.seat{color:var(--mist)}
+.seat .av{border:1.5px dashed var(--line)}
+li.new{animation:lit .7s ease-out}
+@keyframes lit{from{background:rgba(255,196,107,.22)}to{background:transparent}}
+li.away .av,li.away b{opacity:.45}
+.kick{width:36px;height:36px;margin:0;background:none;color:var(--mist);font-size:15px;border-radius:50%}
+.dock{position:sticky;bottom:0;margin:auto -24px 0;padding:28px 24px 8px;text-align:center;
+  background:linear-gradient(transparent,var(--night) 30%)}
+
+#started{justify-content:center;text-align:center}
+#big{font:800 clamp(96px,38vw,170px)/1 var(--display);color:var(--torch)}
+#started p{margin-top:14px}
+#toast{position:fixed;left:50%;translate:-50% 0;top:calc(14px + env(safe-area-inset-top));z-index:5;width:max-content;max-width:90vw;
+  background:var(--moon);color:var(--night);padding:10px 18px;border-radius:22px;font-weight:600;font-size:14px;text-align:center}
+.role{flex:none;width:78px;height:34px;margin:0;font-size:14px;border-radius:17px;background:#8fd3ff;color:#131e38}
+.role.h{background:var(--alert)}
+.role:disabled{opacity:1}
+#summaryBtn{display:flex;justify-content:space-between;align-items:center;text-align:left;height:auto;min-height:64px;padding:12px 20px;border-radius:18px;background:var(--slate);color:var(--moon);gap:12px}
+#summaryBtn small{display:block;color:var(--mist);font-weight:500;font-size:14px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+h3{font:700 20px var(--display);margin:32px 0 10px}
+.seg{display:flex;gap:4px;background:var(--slate);border-radius:26px;padding:4px}
+.seg button{height:42px;margin:0;background:none;color:var(--mist);font-size:15px;padding:0 4px}
+.seg button.on{background:var(--torch);color:#2a1b02}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:62px;border-bottom:1px solid rgba(155,168,200,.16);margin:0;font-weight:600}
+.opt small{display:block;color:var(--mist);font-weight:400;font-size:13px}
+.opt select{font:600 16px var(--body);color:var(--moon);background:var(--slate);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+input[type=checkbox]{appearance:none;flex:none;width:50px;height:30px;border-radius:15px;background:var(--line);position:relative;margin:0}
+input[type=checkbox]::after{content:'';position:absolute;width:24px;height:24px;left:3px;top:3px;border-radius:50%;background:var(--moon);transition:left .15s}
+input[type=checkbox]:checked{background:var(--torch)}
+input[type=checkbox]:checked::after{left:23px}
+input[type=range]{width:100%;accent-color:var(--torch)}
+#gpsCard{margin-top:20px;font-size:14px}
+#map{height:300px;border-radius:16px;margin-top:12px;background:var(--slate);isolation:isolate}
+#map.night .leaflet-tile{filter:invert(1) hue-rotate(190deg) brightness(.9) contrast(.85)}
+.pin{border-radius:50%;border:3px solid #fff;background:#7a4dff}
+.pin.end{background:#e0483c}
+.pair{display:flex;gap:10px}
+#game{max-width:none;padding:0;height:100vh;height:100dvh;overflow:hidden}
+#gmap{position:absolute;inset:0;background:var(--slate);isolation:isolate}
+#gmap.night .leaflet-tile{filter:invert(1) hue-rotate(190deg) brightness(.9) contrast(.85)}
+#hud,#dock{position:absolute;left:12px;right:12px;z-index:2;background:rgba(19,30,56,.94);border-radius:20px;padding:14px 16px;max-width:460px;margin:auto}
+#hud{top:calc(10px + env(safe-area-inset-top))}
+#dock{bottom:calc(22px + env(safe-area-inset-bottom));padding:10px}
+.top{display:flex;justify-content:space-between;align-items:center}
+#gClock{font:800 34px/1 var(--display);font-variant-numeric:tabular-nums}
+.pill{border-radius:16px;padding:5px 14px;font-weight:700;color:#131e38;background:#8fd3ff}
+.pill.h{background:var(--alert)}
+#gInfo{font-size:14px;margin-top:4px}
+#gWarn{color:var(--torch);font-weight:700;font-size:14px}
+#meter{margin-top:8px}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.bars i{height:10px;border-radius:5px;background:var(--line)}
+#meter[data-level=cold] i:nth-child(1){background:#5cc8ff}
+#meter[data-level=warm] i:nth-child(-n+2){background:#ffb347}
+#meter[data-level=hot] i{background:#ff4d3d}
+#meterText{font-weight:700;font-size:15px;margin-top:5px;color:var(--moon)}
+#dock button{margin:0;height:48px;font-size:14px}
+#dock #tagBtn{height:58px;font-size:18px;margin-bottom:8px;background:var(--alert)}
+#dock .pair{gap:8px}
+#dock .pair button{background:var(--slate);color:var(--moon)}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:4;height:62%;max-width:480px;margin:auto;background:var(--night);border-radius:24px 24px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
+#sheet header{margin:0}
+#msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:8px 0}
+.bubble{align-self:flex-start;max-width:80%;background:var(--slate);border-radius:16px;padding:7px 13px;overflow-wrap:anywhere}
+.bubble.mine{align-self:flex-end;background:#3a4c7c}
+.bubble small{display:block;color:var(--mist);font-size:12px}
+#chatForm{display:flex;gap:8px}
+#chatForm .field{height:50px}
+#chatForm button{width:84px;height:50px;margin:0}
+.arrow{width:34px;height:34px;background:#2f7bff;clip-path:polygon(50% 0,88% 92%,50% 72%,12% 92%);filter:drop-shadow(0 0 2px #fff)}
+.arrow.plain{clip-path:circle(30%)}
+.leaflet-tooltip{font:700 13px var(--body)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Scatter — field edition. Presentation-only overrides. */
+:root{--night:#151815;--slate:#20251f;--line:#3a4238;--moon:#f4f5ef;--mist:#aeb8aa;--torch:#d3fa65;--alert:#ff9e91;--display:'Bricolage Grotesque',system-ui,sans-serif;color-scheme:dark}
+body{background:#101310} .screen{max-width:480px;background:var(--night);padding-left:24px;padding-right:24px}
+header{min-height:52px;margin-bottom:36px;border-bottom:1px solid var(--line);padding-bottom:12px;gap:12px}
+.brand{font-size:25px;letter-spacing:-1.4px;display:flex;align-items:center;gap:9px}.brand:before{content:'';width:22px;height:22px;background:var(--torch);clip-path:polygon(0 0,44% 0,44% 44%,100% 44%,100% 100%,56% 100%,56% 56%,0 56%);transform:rotate(-12deg)}
+h2{font-size:36px;letter-spacing:-1.4px} h3{font-size:19px;letter-spacing:-.4px;margin-top:30px}
+button{border-radius:12px;font-size:16px;color:#17200b;min-height:44px;transition:background .15s,transform .12s,opacity .15s}button.ghost{background:var(--slate);border-color:var(--line)}button.text{font-size:14px;color:var(--mist);white-space:nowrap}button:disabled{opacity:.48}button:focus-visible,.field:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--torch);outline-offset:3px}
+.field{border-radius:12px;font-size:17px}.field::placeholder{color:#879184}.field:focus{box-shadow:0 0 0 3px #d3fa651a}
+#login .beam{inset:0;width:100%;height:65%;translate:none;animation:none;transform:none;opacity:1;background:repeating-radial-gradient(ellipse at 85% 12%,transparent 0 23px,#8da57924 24px 25px,transparent 26px 44px);mask-image:linear-gradient(#000,transparent);-webkit-mask-image:linear-gradient(#000,transparent)}
+.hero{padding:70px 0 42px;margin:auto 0}.hero:before{content:'OUTSIDE IS THE PLAYGROUND';display:block;color:var(--torch);font-size:11px;font-weight:700;letter-spacing:2px;margin-bottom:20px}.hero h1{font-size:clamp(62px,17vw,88px);letter-spacing:-.085em}.hero p{color:var(--mist);font-size:18px;line-height:1.5;max-width:19em}
+#loginForm{position:relative;padding-top:22px;border-top:1px solid var(--line)}#loginForm label{font-size:14px}#loginForm .msg:empty{min-height:10px;margin:0}
+#menu #hello{margin-top:24px}#createBtn{height:76px;text-align:left;padding:0 20px;font-size:20px}#createBtn:after{content:'↗';float:right;font-size:25px}.or{margin:34px 0 16px;justify-content:flex-start;font-size:13px;font-weight:600}.or:before{display:none}.codebox{gap:5px;grid-template-columns:repeat(3,minmax(0,1fr)) 6px repeat(3,minmax(0,1fr))}.codebox span{border-radius:10px;height:64px}.codebox input:focus~span.next{box-shadow:0 0 0 2px #d3fa6540}
+#lobby header{margin-bottom:22px}#lobby>p:first-of-type{font-size:12px;text-transform:uppercase;letter-spacing:1.6px;color:var(--torch);font-weight:700}#codeBtn{font-size:clamp(44px,13vw,64px);letter-spacing:.045em;margin:8px 0;color:var(--moon)}#codeHint{font-size:13px}#shareBtn{margin-top:20px}#summaryBtn{border:1px solid var(--line);border-radius:12px;padding:16px;min-height:76px}#summaryAct{color:var(--torch);font-size:13px}.count{margin-top:30px}.count h2{font-size:21px;letter-spacing:-.5px}#count{font-variant-numeric:tabular-nums;font-size:13px}li{gap:10px;min-height:66px;border-color:var(--line)}li b{font-size:15px}.av{border-radius:12px;width:38px;height:38px}.role{min-height:34px;border-radius:8px;width:76px;font-size:13px}.kick{min-height:36px}.dock{background:var(--night);border-top:1px solid var(--line);padding-top:14px;padding-bottom:calc(12px + env(safe-area-inset-bottom));margin-top:auto}#status{font-size:13px}#gpsCard{background:var(--slate);border:1px solid var(--line);padding:14px;border-radius:12px;margin-bottom:24px}#gpsBtn{background:var(--night)}
+#settings header{position:sticky;top:0;z-index:3;background:var(--night);margin-bottom:18px;padding-top:8px}#settings header h2{font-size:27px}#doneBtn{background:var(--torch);color:#17200b;border-radius:9px;padding:0 17px}.seg{border:1px solid var(--line);border-radius:12px;gap:4px}.seg button{border-radius:8px;font-size:14px;min-height:44px}.seg button.on{color:#17200b}.opt{min-height:70px;gap:10px;font-size:15px;border-color:var(--line)}.opt select{border-radius:9px;font-size:14px;min-height:44px;max-width:46%}.opt small{line-height:1.35;margin-top:3px}.pair{gap:8px}.pair button{min-width:0;font-size:14px;padding:0 7px;line-height:1.2}input[type=checkbox]{cursor:pointer}input[type=checkbox]:checked:after{background:#17200b}#map{height:320px;border:1px solid var(--line);border-radius:12px}#zoneTools button{font-size:12px}
+#started{background:repeating-radial-gradient(circle at center,#151815 0 44px,#293126 45px 46px,#151815 47px 85px)}#big{letter-spacing:-.07em;font-variant-numeric:tabular-nums}#startTitle{font-size:32px;margin-top:16px}
+#game{background:var(--night)}#hud,#dock{background:#151815f5;border:1px solid #424b3e;border-radius:14px;box-shadow:0 4px 18px #0003}#hud{padding:16px}#gClock{font-size:42px;letter-spacing:-1.8px}.pill{border-radius:7px;font-size:13px;padding:6px 12px}#gInfo{margin-top:8px;line-height:1.35}#gWarn{margin-top:4px}.bars i{height:7px;border-radius:3px}#meterText{font-size:13px}#dock{padding:8px}#dock button{border-radius:9px}#dock .pair button{border:1px solid var(--line)}#dock #tagBtn{color:#32120c}#sheet{background:var(--night);border-radius:18px 18px 0 0;border:1px solid var(--line);box-shadow:0 -8px 32px #0004}#sheet header{padding:4px 0 10px}.bubble{border-radius:12px}.bubble.mine{background:#36472a}#chatForm button{border-radius:10px}#toast{z-index:1000;border-radius:10px;box-shadow:0 4px 20px #0004}#ended #winTitle{letter-spacing:-1.8px;color:var(--torch)}#ended:before{content:'ROUND COMPLETE';color:var(--mist);font-size:12px;font-weight:700;letter-spacing:2px;margin-top:32px}
+@media(min-width:600px){.screen:not(#game){border-left:1px solid #30382e;border-right:1px solid #30382e;padding-left:32px;padding-right:32px}.dock{margin-left:-32px;margin-right:-32px;padding-left:32px;padding-right:32px}}
+@media(max-width:360px){.screen:not(#game){padding-left:16px;padding-right:16px}.dock{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}#settings header h2{font-size:23px}.role{width:65px}.pair button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+</style>
+</head>
+<body>
+
+<main id="login" class="screen on">
+  <div class="beam"></div>
+  <div class="hero">
+    <h1>Scatter</h1>
+    <p>Hide and seek, out in the real world. Get your friends into one room.</p>
+  </div>
+  <form id="loginForm" class="push">
+    <label for="name">Your name</label>
+    <input id="name" class="field" maxlength="14" autocomplete="nickname" placeholder="What friends call you">
+    <button>Continue</button>
+    <p class="msg" id="loginMsg" role="alert"></p>
+    <p style="font-size:13px;text-align:center">Version 4. Every phone should show the same number.</p>
+  </form>
+</main>
+
+<main id="menu" class="screen">
+  <header><span class="brand">Scatter</span><button class="text" id="renameBtn">Change name</button></header>
+  <h2 id="hello"></h2>
+  <p style="margin:8px 0 28px">Start a room, or join a friend's.</p>
+  <button id="createBtn">Create room</button>
+  <div class="or">or join with a code</div>
+  <form id="joinForm">
+    <div class="codebox">
+      <input id="codeInput" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" aria-label="6-digit room code">
+      <span></span><span></span><span></span><i></i><span></span><span></span><span></span>
+    </div>
+    <button id="joinBtn" class="ghost" disabled>Join room</button>
+  </form>
+  <p class="msg" id="menuMsg" role="alert"></p>
+</main>
+
+<main id="lobby" class="screen">
+  <header><span class="brand">Scatter</span><button class="text" id="leaveBtn">Leave room</button></header>
+  <p>Room code</p>
+  <button id="codeBtn" aria-label="Copy room code"></button>
+  <p id="codeHint">Tap the code to copy it</p>
+  <button id="shareBtn" class="ghost">Invite friends</button>
+  <button id="summaryBtn"><span>Game settings<small id="summary"></small></span><span id="summaryAct"></span></button>
+  <div class="count"><h2>In the room</h2><p id="count"></p></div>
+  <ul id="players" aria-live="polite"></ul>
+  <button id="shuffleBtn" class="ghost">Shuffle sides</button>
+  <div id="gpsCard">
+    <p id="gpsText"></p>
+    <button id="gpsBtn" class="ghost">Turn on location</button>
+  </div>
+  <div class="dock">
+    <p id="status"></p>
+    <button id="startBtn" hidden>Start game</button>
+  </div>
+</main>
+
+<main id="settings" class="screen">
+  <header><h2>Game settings</h2><button class="text" id="doneBtn">Done</button></header>
+  <fieldset id="form">
+    <div class="seg" data-seg="mode"><button type="button" data-v="classic">Classic</button><button type="button" data-v="infection">Infection</button></div>
+    <p id="modeHelp" style="margin-top:10px;font-size:14px"></p>
+    <h3>Presets</h3>
+    <div class="pair">
+      <button type="button" class="ghost" data-preset="quick">Quick</button>
+      <button type="button" class="ghost" data-preset="standard">Standard</button>
+      <button type="button" class="ghost" data-preset="park">Big park</button>
+    </div>
+    <div class="pair">
+      <button type="button" class="ghost" id="saveBtn">Save mine</button>
+      <button type="button" class="ghost" id="mineBtn">Use mine</button>
+    </div>
+    <h3>Round</h3>
+    <label class="opt"><span>Round length</span><select data-set="mins"><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="40">40 min</option><option value="60">60 min</option><option value="90">90 min</option></select></label>
+    <label class="opt"><span>Head start</span><select data-set="head"><option value="0.5">0.5 min</option><option value="1">1 min</option><option value="2">2 min</option><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option></select></label>
+    <label class="opt"><span>Location pings<small>How often hunters see hiders</small></span><select data-set="ping"><option value="0">Off</option><option value="1">1 min</option><option value="2">2 min</option><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option></select></label>
+    <label class="opt"><span>Hunters</span><select data-set="hunters"><option value="0">Auto</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></label>
+    <label class="opt"><span>Lock sides<small>Only the host can change roles</small></span><input type="checkbox" data-set="lock"></label>
+    <label class="opt"><span>Allow watchers<small>Friends can follow without playing</small></span><input type="checkbox" data-set="watchers"></label>
+    <h3>Play zone</h3>
+    <div class="seg" data-seg="zone"><button type="button" data-v="circle">Circle</button><button type="button" data-v="drawn">Draw</button><button type="button" data-v="off">No zone</button></div>
+    <div id="zoneArea">
+      <p id="zoneHelp" style="margin-top:10px;font-size:14px"></p>
+      <div id="map"></div>
+      <div class="pair" id="zoneTools">
+        <button type="button" class="ghost" id="hereBtn">Use my location</button>
+        <button type="button" class="ghost" id="undoBtn">Undo corner</button>
+        <button type="button" class="ghost" id="clearBtn">Clear</button>
+      </div>
+      <label class="opt" id="radiusRow"><span>Size<small id="radiusText"></small></span><input type="range" data-set="radius" min="50" max="3000" step="50" style="max-width:55%"></label>
+      <label class="opt"><span>Zone shrinks<small>Time between shrinks</small></span><select data-set="shrink"><option value="0">Never</option><option value="1">1 min</option><option value="2">2 min</option><option value="3">3 min</option><option value="4">4 min</option><option value="5">5 min</option><option value="8">8 min</option><option value="10">10 min</option></select></label>
+      <h3>Shrinks towards</h3>
+      <div class="seg" data-seg="end"><button type="button" data-v="centre">Centre</button><button type="button" data-v="placed">Placed</button><button type="button" data-v="random">Random</button></div>
+    </div>
+    <h3>Map style</h3>
+    <div class="seg" data-seg="map"><button type="button" data-v="standard">Standard</button><button type="button" data-v="night">Night</button><button type="button" data-v="satellite">Satellite</button></div>
+  </fieldset>
+</main>
+
+<main id="started" class="screen">
+  <div id="big" aria-live="assertive"></div>
+  <h2 id="startTitle"></h2>
+
+</main>
+
+<main id="game" class="screen">
+  <div id="gmap"></div>
+  <div id="hud">
+    <div class="top"><span id="gClock"></span><span id="gRole" class="pill"></span></div>
+    <p id="gInfo"></p>
+    <p id="gWarn" role="alert"></p>
+    <div id="meter"><div class="bars"><i></i><i></i><i></i></div><div id="meterText"></div></div>
+  </div>
+  <div id="dock">
+    <button id="tagBtn" hidden>I got tagged</button>
+    <div class="pair">
+      <button id="chatBtn">Team chat</button>
+      <button id="viewBtn">North up</button>
+      <button id="endBtn" hidden>End round</button>
+    </div>
+  </div>
+  <div id="sheet" hidden>
+    <header><h2 id="sheetTitle" style="font-size:20px"></h2><button class="text" id="closeChat">Close</button></header>
+    <div id="msgs" aria-live="polite"></div>
+    <form id="chatForm"><input id="chatInput" class="field" maxlength="200" autocomplete="off" placeholder="Message your team" aria-label="Message"><button>Send</button></form>
+  </div>
+</main>
+
+<main id="ended" class="screen">
+  <h2 id="winTitle" style="margin:32px 0 16px;font-size:44px"></h2>
+  <ul id="results"></ul>
+  <button id="againBtn" style="margin-top:28px">Play again</button>
+  <button id="quitBtn" class="ghost">Leave room</button>
+</main>
+
+<div id="toast" role="status" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet-rotate@0.2.8/dist/leaflet-rotate.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.18.1/dist/mqtt.min.js"></script>
+<script>
+'use strict';
+// Free public message relays, fine for a prototype. Codes starting 1-5 use the first, 6-9 the second.
+const BROKERS = window.SCATTER_BROKERS || [
+  'wss://broker.emqx.io:8084/mqtt',
+  'wss://broker.hivemq.com:8884/mqtt'
+];
+const VERSION = 4;
+const MIN_PLAYERS = 3, MAX_PLAYERS = 10, AWAY_MS = 12000, ROOM_LIFE = 20 * 60e3;
+const COLOURS = ['#ffc46b','#8fd3ff','#ffa8c5','#a5e6b0','#c8b6ff','#ff9c8f','#7fe0d6','#e9e28a'];
+
+const DEFAULTS = {mode:'classic', mins:20, head:3, ping:3, hunters:0, lock:true, watchers:false,
+  zone:'circle', radius:300, shrink:4, end:'centre', map:'standard', centre:null, endSpot:null, corners:[]};
+const PRESETS = {
+  quick:    {mins:10, head:1, ping:2, radius:150, shrink:2},
+  standard: {mins:20, head:3, ping:3, radius:300, shrink:4},
+  park:     {mins:40, head:5, ping:5, radius:800, shrink:8}
+};
+const $ = id => document.getElementById(id);
+const store = {
+  get(){ try { return JSON.parse(localStorage.getItem('scatter-proto')) || {}; } catch { return {}; } },
+  set(v){ try { localStorage.setItem('scatter-proto', JSON.stringify(v)); } catch {} }
+};
+const randomInt = (min, max) => min + crypto.getRandomValues(new Uint32Array(1))[0] % (max - min + 1);
+
+const stored = store.get();
+// a room saved by another version of this page cannot be resumed
+const saved = stored.v === VERSION ? stored : {id: stored.id, name: stored.name};
+const me = {id: saved.id || Array.from({length:4}, () => randomInt(1e8, 9e8).toString(36)).join(''), name: saved.name || ''};
+let room = null;        // {code, host, client, key, topic, state, seen, timer}
+let busy = false, known = new Set(), countdown = null, toastTimer;
+
+function show(id){
+  if ($(id).classList.contains('on')) return false;
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  scrollTo(0, 0);
+  return true;
+}
+function toast(text, sticky){
+  clearTimeout(toastTimer);
+  $('toast').textContent = text; $('toast').hidden = !text;
+  if (text && !sticky) toastTimer = setTimeout(() => $('toast').hidden = true, 2200);
+}
+function save(){
+  const data = {v: VERSION, id: me.id, name: me.name};
+  if (room?.state) Object.assign(data, {code: room.code, host: room.host, at: Date.now(), state: room.host ? room.state : null, gk: room.host ? room.gkRaw : null, tagged: room.taggedRound});
+  store.set(data);
+}
+
+/* ---------- encrypted messages over the relay ---------- */
+const enc = new TextEncoder(), dec = new TextDecoder();
+async function openChannel(code){
+  const url = BROKERS[code[0] <= '5' ? 0 : 1] || BROKERS[0];
+  const hash = await crypto.subtle.digest('SHA-256', enc.encode('scatter-room:' + code));
+  const topic = 'scatterproto/' + [...new Uint8Array(hash)].slice(0,16).map(b => b.toString(16).padStart(2,'0')).join('');
+  const base = await crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:enc.encode('scatter-proto'), iterations:100000, hash:'SHA-256'},
+    base, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+  const client = await new Promise((resolve, reject) => {
+    const c = mqtt.connect(url, {connectTimeout:8000, reconnectPeriod:2000});
+    const t = setTimeout(() => { c.end(true); reject(new Error('offline')); }, 9000);
+    c.once('connect', () => { clearTimeout(t); resolve(c); });
+  });
+  return {code, topic, key, client};
+}
+async function send(r, sub, data, retain){
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const body = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv}, r.key, enc.encode(JSON.stringify(data))));
+  const packet = new Uint8Array(12 + body.length);
+  packet.set(iv); packet.set(body, 12);
+  r.client.publish(r.topic + '/' + sub, mqtt.Buffer ? mqtt.Buffer.from(packet) : packet, {qos: retain ? 1 : 0, retain: !!retain});
+}
+async function read(r, bytes){
+  try {
+    const data = await crypto.subtle.decrypt({name:'AES-GCM', iv: bytes.slice(0,12)}, r.key, bytes.slice(12));
+    return JSON.parse(dec.decode(data));
+  } catch { return null; }
+}
+// Is somebody already using this code?
+function roomExists(r, wait){
+  return new Promise(resolve => {
+    const done = found => { clearTimeout(t); r.client.removeListener('message', listen); resolve(found); };
+    const listen = async (topic, bytes) => {
+      const s = bytes.length && await read(r, bytes);
+      if (s && Date.now() - s.ts < ROOM_LIFE) done(s);
+    };
+    const t = setTimeout(() => done(null), wait);
+    r.client.on('message', listen);
+    r.client.subscribe(r.topic + '/state');
+  });
+}
+
+/* ---------- keeping every phone on the same version ---------- */
+function wrongVersion(theirs){
+  if ((theirs || 0) < VERSION) return fail('The host has an old version of Scatter. Ask them to reload, create a new room and send you the code.');
+  fail('This phone has an old version. Updating…');
+  location.replace(location.pathname + '?v=' + theirs);
+}
+// GitHub Pages lets browsers keep an old copy for a while, so ask for a fresh one
+async function checkForUpdate(){
+  if (room?.state.phase === 'started') return;
+  try {
+    const text = await (await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'})).text();
+    const latest = Number(/const VERSION = (\d+);/.exec(text)?.[1]);
+    if (latest > VERSION && new URLSearchParams(location.search).get('v') !== String(latest)) {
+      const code = room?.code || linked;
+      location.replace(location.pathname + '?v=' + latest + (code ? '&room=' + code : ''));
+    }
+  } catch {}
+}
+
+/* ---------- create and join ---------- */
+function setBusy(on, label){
+  busy = on;
+  $('createBtn').disabled = on;
+  $('createBtn').textContent = on && label === 'create' ? 'Creating room…' : 'Create room';
+  $('joinBtn').disabled = on || $('codeInput').value.length !== 6;
+  $('joinBtn').textContent = on && label === 'join' ? 'Joining…' : 'Join room';
+}
+function fail(text){ setBusy(false); $('menuMsg').textContent = text; show('menu'); }
+
+async function createRoom(){
+  if (busy) return;
+  setBusy(true, 'create'); $('menuMsg').textContent = '';
+  // try one relay, then the other
+  for (const [lo, hi] of [[100000, 599999], [600000, 999999]]) {
+    try {
+      let r;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        r = await openChannel(String(randomInt(lo, hi)));
+        if (!await roomExists(r, 1200)) break;
+        r.client.end(true); r = null;
+      }
+      if (r) return enterRoom(r, true, {v:VERSION, phase:'lobby', players:[{id:me.id, name:me.name, role:'h'}], kicked:[], manual:false, set:{...DEFAULTS}});
+    } catch {}
+  }
+  fail('Could not reach the server. Check your internet and try again.');
+}
+async function joinRoom(code){
+  if (busy) return;
+  setBusy(true, 'join'); $('menuMsg').textContent = '';
+  let r;
+  try { r = await openChannel(code); }
+  catch { return fail('Could not reach the server. Check your internet and try again.'); }
+  const state = await roomExists(r, 6000);
+  if (!state) { r.client.end(true); return fail('No room has that code. Check the number with your host.'); }
+  if (state.v !== VERSION) { r.client.end(true); return wrongVersion(state.v); }
+  const inside = state.players.some(p => p.id === me.id);
+  const problem = state.kicked.includes(me.id) ? 'The host removed you from that room.'
+    : !inside && state.phase !== 'lobby' ? 'That game has already started.'
+    : !inside && state.players.length >= MAX_PLAYERS ? 'That room is full.' : '';
+  if (problem) { r.client.end(true); return fail(problem); }
+  enterRoom(r, false, state);
+}
+async function enterRoom(r, host, state){
+  const pair = await makePair();
+  state.set = {...DEFAULTS, ...state.set};
+  room = {...r, host, state, seen:{}, heard: Date.now(), pair, pos:{}, chat:[], unread:0, wrapped:{}, taggedRound: 0}; settingsOpen = false;
+  room.taggedRound = saved.code === r.code ? saved.tagged || 0 : 0;
+  if (host && saved.code === r.code && saved.gk) { room.gkRaw = saved.gk; room.gkey = await aes(unb64(saved.gk)); }
+  known = new Set(); setBusy(false); $('codeInput').value = ''; drawCode();
+  room.client.on('message', onMessage);
+  room.client.subscribe(['state','hello','pos','chat/h','chat/s'].map(x => room.topic + '/' + x), beat);
+  startGeo();
+  room.timer = setInterval(beat, 2000);
+  history.replaceState(null, '', location.pathname);
+  if (host) state.players.forEach(p => room.seen[p.id] = Date.now());
+  keepAwake(); save(); render();
+}
+
+/* ---------- keeping everyone in step ---------- */
+function beat(){
+  if (!room) return;
+  if (room.host) publish();
+  else send(room, 'hello', {id: me.id, name: me.name, pub: room.pair.pub, tag: room.taggedRound, v: VERSION, gps: fix ? Math.round(fix.acc) : null});
+  render();
+}
+function publish(){
+  const now = Date.now();
+  room.state.players.forEach(p => p.away = p.id !== me.id && now - (room.seen[p.id] || 0) > AWAY_MS);
+  const s = room.state;
+  s.ts = now;
+  if (s.phase === 'started') s.el = now - s.startAt;
+  const mine = s.players.find(p => p.id === me.id); if (mine) { mine.gps = fix ? Math.round(fix.acc) : null; mine.old = false; }
+  const me_ = s.players.find(p => p.id === me.id); if (me_) me_.pub = room.pair.pub;
+  if (me_ && s.phase === 'started' && room.taggedRound === s.round && me_.role === 's' && me_.st === 'in') catchHider(me_, 'tag');
+  const r = room;
+  if (s.phase === 'started' && r.gkRaw) wrapKeys(r).then(() => { if (room === r) send(r, 'state', r.state, true); });
+  else send(r, 'state', s, true);
+  takePing(r);
+  save();
+}
+async function onMessage(topic, bytes, packet){
+  const r = room;
+  if (!r) return;
+  if (topic === r.topic + '/pos') {
+    const d = r.gkey && await unseal(r.gkey, bytes);
+    if (d && room === r) r.pos[d.i] = {p: d.p, a: d.a, seen: Date.now()};
+    return;
+  }
+  if (topic.startsWith(r.topic + '/chat/')) return onChat(topic.slice(-1), bytes);
+  if (topic === r.topic + '/state' && !bytes.length) {
+    if (!r.host) { closeRoom(); fail('The host closed the room.'); }
+    return;
+  }
+  const data = await read(r, bytes);
+  if (!data || room !== r) return;
+  if (topic === r.topic + '/hello' && r.host) hostReceives(data);
+  if (topic === r.topic + '/state' && !r.host) {
+    if (data.v !== VERSION) { closeRoom(); return wrongVersion(data.v); }
+    if (data.kicked.includes(me.id)) { closeRoom(); return fail('The host removed you from the room.'); }
+    if (data.phase !== 'lobby' && !data.players.some(p => p.id === me.id)) { closeRoom(); return fail('That game has already started.'); }
+    if (Date.now() - data.ts < AWAY_MS) r.heard = Date.now();
+    r.state = data;
+    if (data.phase === 'started') {
+      if (r.round !== data.round) { r.round = data.round; r.pos = {}; r.chat = []; r.unread = 0; r.ping = null; }
+      r.startAt = Date.now() - data.el - (packet?.retain ? Math.max(0, Date.now() - data.ts) : 0);
+      await takeKey(r); await takePing(r);
+      if (room !== r) return;
+    } else delete $('startTitle').dataset.done;
+    save(); render();
+  }
+}
+function hostReceives(d){
+  const s = room.state, i = s.players.findIndex(p => p.id === d.id);
+  if (s.kicked.includes(d.id)) return;
+  const p = s.players[i];
+  if (d.bye) {
+    if (i < 0) return;
+    if (s.phase === 'lobby') { s.players.splice(i, 1); assignSides(); }
+    else if (p.role === 's' && p.st === 'in') catchHider(p, 'zone');
+  }
+  else {
+    room.seen[d.id] = Date.now();
+    let fresh = false;
+    if (p) { p.gps = d.gps; p.old = d.v !== VERSION; }
+    if (p && typeof d.pub === 'string' && p.pub !== d.pub) { p.pub = d.pub; fresh = true; }
+    if (p && s.phase === 'started' && d.tag === s.round && p.role === 's' && p.st === 'in') { catchHider(p, 'tag'); fresh = true; }
+    if (fresh) { publish(); render(); return; }
+    if (i >= 0 && d.want && !s.set.lock && s.phase === 'lobby' && s.players[i].role !== d.want) {
+      s.players[i].role = d.want === 'h' ? 'h' : 's'; s.manual = true;
+    }
+    else if (i >= 0) { if (!s.players[i].away) return; }
+    else {
+      if (s.phase !== 'lobby' || s.players.length >= MAX_PLAYERS) return;
+      let name = String(d.name).trim().slice(0,14) || 'Player', unique = name, n = 2;
+      while (s.players.some(p => p.name.toLowerCase() === unique.toLowerCase())) unique = name + ' ' + n++;
+      s.players.push({id: d.id, name: unique, role:'s', pub: d.pub, gps: d.gps, old: d.v !== VERSION});
+      assignSides();
+    }
+  }
+  publish(); render();
+}
+
+/* ---------- sides and settings ---------- */
+function assignSides(){
+  const s = room.state;
+  if (s.manual || s.phase !== 'lobby') return;
+  const n = s.players.length;
+  const hunters = Math.min(s.set.hunters || Math.max(1, Math.round(n / 4)), Math.max(1, n - 1));
+  s.players.forEach((p, i) => p.role = i < hunters ? 'h' : 's');
+}
+function change(values){
+  if (!room?.host) return;
+  Object.assign(room.state.set, values);
+  if ('hunters' in values) { room.state.manual = false; assignSides(); }
+  publish(); render();
+}
+const modeText = {classic:'Caught hiders are out and watch. Hiders still free at the end win.',
+                  infection:'Caught hiders join the hunters. Hiders still free at the end win.'};
+let settingsOpen = false, map, shapes, tiles, tileKind, mapKey = '';
+function metres(a, b){
+  const k = Math.PI / 180;
+  return Math.hypot((b[1] - a[1]) * k * Math.cos((a[0] + b[0]) * k / 2), (b[0] - a[0]) * k) * 6371000;
+}
+function inside(pt, poly){
+  let yes = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [a, b] = poly[i], [c, d] = poly[j];
+    if ((b > pt[1]) !== (d > pt[1]) && pt[0] < (c - a) * (pt[1] - b) / (d - b) + a) yes = !yes;
+  }
+  return yes;
+}
+const middle = c => [c.reduce((n, p) => n + p[0], 0) / c.length, c.reduce((n, p) => n + p[1], 0) / c.length];
+const fits = corners => corners.every(a => corners.every(b => metres(a, b) <= 6000));
+function placeEnd(pt){
+  const z = room.state.set;
+  const ok = z.zone === 'drawn' ? z.corners.length > 2 && inside(pt, z.corners) : z.centre && metres(z.centre, pt) <= z.radius;
+  if (ok) change({endSpot: pt});
+  else { toast('The end spot must be inside the zone.'); mapKey = ''; render(); }
+}
+function pin(at, end, draggable, moved){
+  const m = L.marker(at, {draggable, icon: L.divIcon({className:'pin' + (end ? ' end' : ''), iconSize:[22,22]})}).addTo(shapes);
+  if (moved) m.on('dragend', () => { const p = m.getLatLng(); moved([p.lat, p.lng]); });
+}
+function mapTap(e){
+  if (!room?.host) return;
+  const z = room.state.set, pt = [e.latlng.lat, e.latlng.lng];
+  if (map.getZoom() < 12) return toast('Tap Use my location, or zoom in first.');
+  if (z.end === 'placed' && (z.zone === 'circle' ? z.centre : z.corners.length > 2) && (z.zone === 'circle' ? metres(z.centre, pt) <= z.radius : inside(pt, z.corners)))
+    return change({endSpot: pt});
+  if (z.zone === 'circle') return change({centre: pt, endSpot: null});
+  if (z.corners.length >= 20) return toast('A zone can have up to 20 corners.');
+  if (!fits([...z.corners, pt])) return toast('A zone can be up to 6 km across.');
+  change({corners: [...z.corners, pt]});
+}
+function drawMap(){
+  const z = room.state.set;
+  if (!window.L) return;
+  if (!map) {
+    map = L.map('map', {zoomControl:false}).setView([20.6, 79], 4);
+    shapes = L.layerGroup().addTo(map);
+    map.on('click', mapTap);
+  }
+  map.invalidateSize();
+  const kind = z.map === 'satellite' ? 'sat' : 'street';
+  if (kind !== tileKind) {
+    tiles?.remove(); tileKind = kind;
+    tiles = kind === 'sat'
+      ? L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom:18, attribution:'Imagery © Esri'})
+      : L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap', referrerPolicy:'strict-origin-when-cross-origin'});
+    tiles.addTo(map);
+  }
+  $('map').classList.toggle('night', z.map === 'night');
+  const key = JSON.stringify([z.zone, z.radius, z.centre, z.corners, z.end, z.endSpot, room.host, room.code]);
+  if (key === mapKey) return;
+  const first = !mapKey.includes(room.code);
+  mapKey = key; shapes.clearLayers();
+  const style = {color:'#7a4dff', weight:3, interactive:false};
+  if (z.zone === 'circle' && z.centre) {
+    const c = L.circle(z.centre, {radius:z.radius, ...style}).addTo(shapes);
+    pin(z.centre, false, room.host, p => change({centre: p, endSpot: null}));
+    map.fitBounds(c.getBounds(), {animate:false});
+  }
+  if (z.zone === 'drawn' && z.corners.length) {
+    L.polygon(z.corners, style).addTo(shapes);
+    z.corners.forEach((c, i) => pin(c, false, room.host, p => {
+      const next = z.corners.map((q, j) => j === i ? p : q);
+      if (fits(next)) change({corners: next, endSpot: null});
+      else { toast('A zone can be up to 6 km across.'); mapKey = ''; render(); }
+    }));
+    if (first) map.fitBounds(L.latLngBounds(z.corners), {animate:false, maxZoom:17});
+  }
+  if (z.zone === 'drawn' && !z.corners.length && z.centre && first) map.setView(z.centre, 16, {animate:false});
+  const spot = z.endSpot || (z.zone === 'circle' ? z.centre : z.corners.length > 2 ? middle(z.corners) : null);
+  if (z.end === 'placed' && spot) pin(spot, true, room.host, placeEnd);
+}
+function renderSettings(){
+  const z = room.state.set;
+  show('settings');
+  $('form').disabled = !room.host;
+  document.querySelectorAll('[data-seg]').forEach(g => g.querySelectorAll('button').forEach(b =>
+    b.classList.toggle('on', b.dataset.v === z[g.dataset.seg])));
+  document.querySelectorAll('[data-set]').forEach(el => {
+    if (el.type === 'checkbox') el.checked = z[el.dataset.set];
+    else if (el !== document.activeElement) el.value = z[el.dataset.set];
+  });
+  $('modeHelp').textContent = modeText[z.mode];
+  $('radiusText').textContent = z.radius + ' m radius';
+  $('zoneArea').hidden = z.zone === 'off';
+  $('radiusRow').hidden = z.zone !== 'circle';
+  $('undoBtn').hidden = $('clearBtn').hidden = z.zone !== 'drawn';
+  $('zoneTools').hidden = !room.host;
+  $('zoneHelp').textContent = !room.host ? 'The host chooses the zone.'
+    : z.zone === 'drawn' ? 'Tap the map to add corners, then drag them to fit.' : 'Tap the map or drag the pin to move the zone.';
+  if (room.host && z.end === 'placed') $('zoneHelp').textContent = 'The red pin is where the zone ends up. Tap inside the zone to move it.';
+  if (z.zone !== 'off') drawMap();
+}
+
+/* ---------- drawing ---------- */
+const present = () => room.state.players.filter(p => !p.away);
+function render(){
+  if (!room) return;
+  const s = room.state;
+  if (s.phase !== 'lobby') settingsOpen = false;
+  if (s.phase === 'ended') { clearInterval(countdown); countdown = null; return renderEnd(); }
+  if (s.phase === 'started') return renderStarted();
+  clearInterval(countdown); countdown = null;
+  if (settingsOpen) return renderSettings();
+  show('lobby');
+  const z = s.set;
+  $('summary').textContent = [z.mode === 'classic' ? 'Classic' : 'Infection', z.mins + ' min',
+    z.zone === 'off' ? 'no zone' : z.zone === 'drawn' ? 'drawn zone' : z.radius + ' m zone'].join(', ');
+  $('summaryAct').textContent = room.host ? 'Change' : 'View';
+  $('shuffleBtn').hidden = !room.host;
+  $('codeBtn').textContent = room.code.slice(0,3) + ' ' + room.code.slice(3);
+  const host = s.players[0];
+  const rows = s.players.map((p, i) => {
+    const li = document.createElement('li');
+    if (p.away) li.classList.add('away');
+    if (!known.has(p.id)) li.classList.add('new');
+    const av = document.createElement('span');
+    av.className = 'av'; av.style.background = COLOURS[i % COLOURS.length]; av.textContent = [...p.name][0].toUpperCase();
+    const name = document.createElement('b'); name.textContent = p.name;
+    const note = document.createElement('small');
+    note.textContent = [p.id === host.id ? 'Host' : '', p.id === me.id ? 'You' : '', p.away ? 'Away' : p.old ? 'Needs reload' : p.gps == null ? 'No GPS' : ''].filter(Boolean).join(', ');
+    const role = document.createElement('button');
+    role.className = 'role ' + p.role; role.textContent = p.role === 'h' ? 'Hunter' : 'Hider';
+    role.dataset.role = p.id; role.disabled = !(room.host || (p.id === me.id && !s.set.lock));
+    role.setAttribute('aria-label', p.name + ': ' + role.textContent);
+    li.append(av, name, note, role);
+    if (room.host && p.id !== me.id) {
+      const x = document.createElement('button');
+      x.className = 'kick'; x.textContent = '✕'; x.dataset.id = p.id; x.setAttribute('aria-label', 'Remove ' + p.name);
+      li.append(x);
+    }
+    return li;
+  });
+  for (let i = s.players.length; i < MIN_PLAYERS; i++) {
+    const li = document.createElement('li');
+    li.className = 'seat'; li.innerHTML = '<span class="av"></span>Waiting for a player';
+    rows.push(li);
+  }
+  // only redraw when something changed, so taps and animations are not interrupted
+  const signature = JSON.stringify([s.players.map(p => [p.id, p.name, !!p.away, p.role, !!p.old, p.gps == null]), s.set.lock]);
+  if ($('players').dataset.sig !== signature || $('players').dataset.code !== room.code) {
+    $('players').replaceChildren(...rows);
+    $('players').dataset.sig = signature; $('players').dataset.code = room.code;
+  }
+  known = new Set(s.players.map(p => p.id));
+  $('count').textContent = s.players.length + (s.players.length === 1 ? ' player' : ' players');
+
+  const need = MIN_PLAYERS - present().length;
+  const joined = s.players.some(p => p.id === me.id);
+  $('startBtn').hidden = !(room.host && need <= 0);
+  const sides = new Set(present().map(p => p.role));
+  const old = present().find(p => p.old), blind = present().find(p => p.gps == null);
+  $('startBtn').disabled = sides.size < 2 || !!old || !!blind;
+  $('gpsText').textContent = !fix ? (geoError || 'Allow location so you can play.')
+    : fix.acc > 100 ? 'This device only knows its location to about ' + Math.round(fix.acc) + ' m. Play from a phone outdoors.'
+    : 'Location ready, accurate to about ' + Math.round(fix.acc) + ' m.';
+  $('gpsBtn').hidden = !!fix && fix.acc <= 100;
+  $('status').textContent = !joined ? 'Waiting for the host to let you in…'
+    : need > 0 ? need + ' more ' + (need === 1 ? 'player' : 'players') + ' needed to start'
+    : old ? old.name + ' needs to reload the page'
+    : blind ? 'Waiting for location from ' + (blind.id === me.id ? 'your device' : blind.name)
+    : sides.size < 2 ? 'You need at least one hunter and one hider'
+    : room.host ? 'Everyone here? You can start.' : 'Waiting for ' + host.name + ' to start';
+
+  const lost = !room.host && Date.now() - room.heard > AWAY_MS;
+  if (!room.client.connected) toast('Reconnecting…', true);
+  else if (lost) toast('The host is away. Ask them to open Scatter.', true);
+  else if (/Reconnecting|host is away/.test($('toast').textContent)) toast('');
+}
+function renderStarted(){
+  if (countdown) return;
+  if ($('startTitle').dataset.done === room.code + room.state.round) return renderGame();
+  show('started');
+  let n = (room.host ? Date.now() - room.state.startAt : Date.now() - room.startAt) < 6000 ? 3 : 0;
+  const mine = myPlayer();
+  const step = () => {
+    if (n > 0) { $('big').textContent = n--; $('startTitle').textContent = mine?.role === 'h' ? 'You are a hunter' : 'You are a hider'; return; }
+    clearInterval(countdown); countdown = null;
+    if (!room || room.state.phase !== 'started') return;
+    $('startTitle').dataset.done = room.code + room.state.round;
+    navigator.vibrate?.(200);
+    renderGame();
+  };
+  countdown = setInterval(step, 1000); step();
+}
+
+/* ---------- leaving ---------- */
+function closeRoom(){
+  if (!room) return;
+  clearInterval(room.timer); clearInterval(countdown); countdown = null;
+  $('sheet').hidden = true;
+  room.client.end();
+  room = null; delete $('startTitle').dataset.done; toast(''); save();
+}
+async function leave(){
+  if (!confirm(room.host ? 'Close the room for everyone?' : 'Leave this room?')) return;
+  if (room.host) room.client.publish(room.topic + '/state', '', {qos:1, retain:true});
+  else await send(room, 'hello', {id: me.id, bye: true});
+  closeRoom(); show('menu'); $('menuMsg').textContent = '';
+}
+
+/* ---------- screen events ---------- */
+async function keepAwake(){ try { await navigator.wakeLock.request('screen'); } catch {} }
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || !room) return;
+  // the phone paused this page: give everyone a moment before marking them away
+  if (room.host) room.state.players.forEach(p => room.seen[p.id] = Date.now());
+  else room.heard = Date.now();
+  keepAwake(); beat();
+});
+function toMenu(){
+  $('hello').textContent = 'Hi, ' + me.name;
+  $('menuMsg').textContent = '';
+  show('menu');
+}
+function drawCode(){
+  const v = $('codeInput').value;
+  document.querySelectorAll('.codebox span').forEach((box, i) => {
+    box.textContent = v[i] || '';
+    box.classList.toggle('next', i === Math.min(v.length, 5));
+  });
+  $('joinBtn').disabled = busy || v.length !== 6;
+}
+$('loginForm').onsubmit = e => {
+  e.preventDefault();
+  const name = $('name').value.trim();
+  if (!name) return $('loginMsg').textContent = 'Type a name to continue.';
+  if (!window.mqtt || !crypto.subtle) return $('loginMsg').textContent = 'The page did not load fully. Open the https link and reload.';
+  me.name = name; $('loginMsg').textContent = ''; save(); toMenu();
+  if (/^\d{6}$/.test(linked)) { const code = linked; linked = ''; $('codeInput').value = code; drawCode(); joinRoom(code); }
+};
+$('renameBtn').onclick = () => show('login');
+$('createBtn').onclick = () => { startCompass(); createRoom(); };
+$('codeInput').oninput = () => { $('codeInput').value = $('codeInput').value.replace(/\D/g, '').slice(0,6); $('menuMsg').textContent = ''; drawCode(); };
+$('joinForm').onsubmit = e => { e.preventDefault(); startCompass(); const code = $('codeInput').value; if (code.length === 6) { $('codeInput').blur(); joinRoom(code); } };
+$('leaveBtn').onclick = leave;
+$('codeBtn').onclick = async () => { try { await navigator.clipboard.writeText(room.code); toast('Code copied'); } catch { toast('Could not copy. Read it out instead.'); } };
+$('shareBtn').onclick = async () => {
+  const url = location.origin + location.pathname + '?room=' + room.code;
+  try {
+    if (navigator.share) await navigator.share({title:'Scatter', text:'Join my Scatter room: ' + room.code, url});
+    else { await navigator.clipboard.writeText(url); toast('Invite link copied'); }
+  } catch {}
+};
+$('players').onclick = e => {
+  const role = e.target.dataset.role;
+  if (role && room) {
+    const p = room.state.players.find(q => q.id === role), next = p.role === 'h' ? 's' : 'h';
+    if (room.host) { p.role = next; room.state.manual = true; publish(); render(); }
+    else if (role === me.id && !room.state.set.lock) send(room, 'hello', {id: me.id, name: me.name, want: next});
+    return;
+  }
+  const id = e.target.dataset.id;
+  if (!id || !room?.host) return;
+  room.state.kicked.push(id);
+  room.state.players = room.state.players.filter(p => p.id !== id);
+  assignSides(); publish(); render();
+};
+$('startBtn').onclick = () => startRound();
+$('summaryBtn').onclick = () => { settingsOpen = true; render(); };
+$('doneBtn').onclick = () => { settingsOpen = false; render(); };
+$('shuffleBtn').onclick = () => {
+  const s = room.state, n = s.players.length;
+  const hunters = Math.min(s.set.hunters || Math.max(1, Math.round(n / 4)), Math.max(1, n - 1));
+  const order = s.players.map(p => [randomInt(0, 1e9), p]).sort((a, b) => a[0] - b[0]);
+  order.forEach(([, p], i) => p.role = i < hunters ? 'h' : 's');
+  s.manual = true; publish(); render();
+};
+document.querySelectorAll('[data-seg]').forEach(g => g.onclick = e => {
+  const v = e.target.dataset.v;
+  if (v) change({[g.dataset.seg]: v, ...(g.dataset.seg === 'zone' ? {endSpot: null} : {})});
+});
+document.querySelectorAll('[data-set]').forEach(el => el.onchange = () => {
+  el.blur();
+  change({[el.dataset.set]: el.type === 'checkbox' ? el.checked : Number(el.value)});
+});
+document.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => { change(PRESETS[b.dataset.preset]); toast(b.textContent + ' preset applied'); });
+$('saveBtn').onclick = () => {
+  const {centre, endSpot, corners, ...rules} = room.state.set;
+  try { localStorage.setItem('scatter-preset', JSON.stringify(rules)); toast('Saved on this phone'); }
+  catch { toast('This browser could not save it.'); }
+};
+$('mineBtn').onclick = () => {
+  let mine; try { mine = JSON.parse(localStorage.getItem('scatter-preset')); } catch {}
+  if (mine) { change(mine); toast('Your preset applied'); } else toast('Save a preset first.');
+};
+$('hereBtn').onclick = () => navigator.geolocation.getCurrentPosition(
+  p => {
+    if (!room?.host) return;
+    const here = [p.coords.latitude, p.coords.longitude];
+    map.setView(here, 16, {animate:false});
+    if (room.state.set.zone === 'circle') change({centre: here, endSpot: null});
+  },
+  () => toast('Allow location to use this.'), {enableHighAccuracy:true, timeout:15000});
+$('undoBtn').onclick = () => change({corners: room.state.set.corners.slice(0, -1), endSpot: null});
+$('clearBtn').onclick = () => change({corners: [], endSpot: null});
+
+/* ---------- on load: invite links and rejoining after a reload ---------- */
+let linked = new URLSearchParams(location.search).get('room') || '';
+$('name').value = me.name;
+drawCode();
+(async () => {
+  const recent = saved.code && Date.now() - saved.at < ROOM_LIFE && (!linked || linked === saved.code);
+  if (!recent || !window.mqtt) return;
+  toMenu(); setBusy(true, 'join');
+  if (saved.host && saved.state) {
+    try { return enterRoom(await openChannel(saved.code), true, saved.state); }
+    catch { return fail('Could not reconnect to your room.'); }
+  }
+  setBusy(false); linked = ''; joinRoom(saved.code);
+})();
+</script>
+<script>
+'use strict';
+/* ======================= the round ======================= */
+const HOT = 30, WARM = 80, SHOW_OUT = 30e3, KILL_OUT = 120e3;
+const b64 = u => btoa(String.fromCharCode(...new Uint8Array(u)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function seal(k, obj){
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const body = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv}, k, enc.encode(JSON.stringify(obj))));
+  const out = new Uint8Array(12 + body.length); out.set(iv); out.set(body, 12); return out;
+}
+async function unseal(k, bytes){
+  try { return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM', iv:bytes.slice(0,12)}, k, bytes.slice(12)))); }
+  catch { return null; }
+}
+
+/* Locations and chat use a fresh random key each round. It is handed to each player in the room
+   through a key exchange, so guessing the 6-digit code is not enough to read them later. */
+const aes = raw => crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt','decrypt']);
+async function makePair(){
+  const pair = await crypto.subtle.generateKey({name:'ECDH', namedCurve:'P-256'}, false, ['deriveKey']);
+  return {priv: pair.privateKey, pub: b64(await crypto.subtle.exportKey('raw', pair.publicKey))};
+}
+async function shared(priv, pub){
+  const k = await crypto.subtle.importKey('raw', unb64(pub), {name:'ECDH', namedCurve:'P-256'}, false, []);
+  return crypto.subtle.deriveKey({name:'ECDH', public:k}, priv, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+}
+async function wrapKeys(r){
+  const s = r.state;
+  s.hostPub = r.pair.pub;
+  for (const p of s.players) {
+    if (!p.pub || r.wrapped[p.id] === p.pub) continue;
+    try {
+      s.wraps[p.id] = b64(await seal(await shared(r.pair.priv, p.pub), r.gkRaw));
+      r.wrapped[p.id] = p.pub;
+    } catch {}
+  }
+}
+async function takeKey(r){
+  const s = r.state, w = s.wraps?.[me.id];
+  if (!w || r.lastWrap === w) return;
+  const raw = await unseal(await shared(r.pair.priv, s.hostPub), unb64(w));
+  if (raw) { r.gkey = await aes(unb64(raw)); r.lastWrap = w; }
+}
+async function takePing(r){
+  const s = r.state;
+  if (!s.ping) r.ping = null;
+  else if (r.gkey && r.lastPing !== s.ping) { r.ping = await unseal(r.gkey, unb64(s.ping)); r.lastPing = s.ping; }
+}
+function publishTo(sub, bytes){
+  room.client.publish(room.topic + '/' + sub, mqtt.Buffer ? mqtt.Buffer.from(bytes) : bytes, {qos:0});
+}
+
+/* ---------- location: the phone's best GPS, with jumps filtered out ---------- */
+let fix = null, geoError = '', watchId = null, lastPos = 0, jumps = 0;
+function startGeo(){
+  if (watchId !== null || !navigator.geolocation) return;
+  watchId = navigator.geolocation.watchPosition(onFix, e => {
+    geoError = e.code === 1 ? 'Location is blocked. Allow precise location, then reload.' : 'Waiting for GPS…';
+    render();
+  }, {enableHighAccuracy:true, maximumAge:0, timeout:20000});
+  setTimeout(() => { if (!fix) roughFix(); }, 6000);
+}
+// if precise GPS is slow to answer (indoors), take a rough position meanwhile
+function roughFix(){
+  navigator.geolocation?.getCurrentPosition(p => { if (!fix) onFix(p); }, () => {},
+    {enableHighAccuracy:false, maximumAge:60000, timeout:15000});
+}
+function retryGeo(){
+  if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+  watchId = null; geoError = '';
+  startGeo(); roughFix(); startCompass();
+}
+function onFix(p){
+  const c = p.coords, now = Date.now(), next = [c.latitude, c.longitude], acc = c.accuracy;
+  geoError = '';
+  if (!fix || now - fix.at > 15000) fix = {p: next, acc, at: now};
+  else {
+    const d = metres(fix.p, next), dt = Math.max(1, (now - fix.at) / 1000);
+    if (acc > 60 && acc > fix.acc * 2) return;                      // much weaker reading
+    if (d > acc + fix.acc && d / dt > 12 && ++jumps < 3) return;    // impossible jump
+    jumps = 0;
+    // trust the new reading more when it is precise or when we are clearly moving
+    const w = d > Math.max(8, acc) ? 1 : Math.min(1, Math.max(.25, fix.acc * fix.acc / (fix.acc * fix.acc + acc * acc) * 1.3));
+    fix = {p: [fix.p[0] + (next[0] - fix.p[0]) * w, fix.p[1] + (next[1] - fix.p[1]) * w], acc, at: now};
+  }
+  if (!compassSeen && c.speed > 1 && c.heading >= 0) setHeading(c.heading);
+  sendPos();
+}
+async function sendPos(){
+  const r = room;
+  if (!r || !r.gkey || !fix || r.state.phase !== 'started' || Date.now() - lastPos < 1500) return;
+  lastPos = Date.now();
+  const bytes = await seal(r.gkey, {i: me.id, p: fix.p, a: Math.round(fix.acc)});
+  if (room === r) publishTo('pos', bytes);
+}
+
+/* ---------- compass ---------- */
+let heading = null, compassSeen = false, facing = true, follow = true;
+function setHeading(h){
+  if (heading === null) heading = h;
+  else heading = (heading + (((h - heading + 540) % 360) - 180) * .25 + 360) % 360;
+  turnMap();
+}
+function onOrient(e){
+  let h = null;
+  if (typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading;
+  else if (e.absolute && e.alpha !== null) h = 360 - e.alpha;
+  if (h === null) return;
+  compassSeen = true;
+  setHeading((h + (screen.orientation?.angle || 0)) % 360);
+}
+let compassAsked = false;
+async function startCompass(){
+  try {
+    if (window.DeviceOrientationEvent?.requestPermission && await DeviceOrientationEvent.requestPermission() !== 'granted') return;
+  } catch { return; }
+  if (compassAsked) return;
+  compassAsked = true;
+  addEventListener('deviceorientationabsolute', onOrient);
+  addEventListener('deviceorientation', onOrient);
+}
+
+/* ---------- the zone ---------- */
+function zoneShape(s, el){
+  const z = s.set;
+  if (z.zone === 'off' || (z.zone === 'circle' ? !z.centre : z.corners.length < 3)) return null;
+  let f = 0;
+  if (z.shrink > 0) {
+    const steps = Math.floor(z.mins / z.shrink);
+    if (steps) f = Math.min(1, Math.max(0, Math.floor((el - z.head * 60e3) / (z.shrink * 60e3))) / steps);
+  }
+  const start = z.zone === 'circle' ? z.centre : middle(z.corners), end = s.endAt || start, k = 1 - .7 * f;
+  if (z.zone === 'circle') return {c: [start[0] + (end[0] - start[0]) * f, start[1] + (end[1] - start[1]) * f], r: z.radius * k};
+  return {pts: z.corners.map(p => [end[0] + (p[0] - end[0]) * k, end[1] + (p[1] - end[1]) * k])};
+}
+function metresOutside(pt, zone){
+  if (zone.c) return Math.max(0, metres(zone.c, pt) - zone.r);
+  if (inside(pt, zone.pts)) return 0;
+  const k = Math.cos(pt[0] * Math.PI / 180) * 111320;
+  const xy = p => [(p[1] - pt[1]) * k, (p[0] - pt[0]) * 111320];
+  return Math.min(...zone.pts.map((p, i) => {
+    const [ax, ay] = xy(p), [bx, by] = xy(zone.pts[(i + 1) % zone.pts.length]);
+    const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
+    return Math.hypot(ax + t * dx, ay + t * dy);
+  }));
+}
+
+/* ---------- host: start, referee, finish ---------- */
+let starting = false;
+async function startRound(){
+  const r = room, s = r.state, z = s.set;
+  if (starting || present().length < MIN_PLAYERS || new Set(present().map(p => p.role)).size < 2) return;
+  if (present().some(p => p.old || p.gps == null)) return;
+  if (z.zone === 'circle' && !z.centre) {
+    if (!fix || fix.acc > 100) return toast('Your location is too rough to place the zone. Set it on the map in Game settings.');
+    z.centre = fix.p;
+  }
+  if (z.zone === 'drawn' && z.corners.length < 3) return toast('Draw at least 3 corners in Game settings.');
+  starting = true;
+  s.players = present();
+  s.players.forEach(p => { p.st = 'in'; p.base = p.role; delete p.at; delete p.out; p.exp = false; });
+  let end = z.zone === 'off' ? null : z.zone === 'circle' ? z.centre : middle(z.corners);
+  if (end && z.end === 'placed' && z.endSpot) end = z.endSpot;
+  if (end && z.end === 'random') {
+    for (let i = 0; i < 200; i++) {
+      const pts = z.zone === 'circle'
+        ? [z.centre[0] + (Math.random() - .5) * z.radius / 55660, z.centre[1] + (Math.random() - .5) * z.radius / (55660 * Math.cos(z.centre[0] * Math.PI / 180))]
+        : [0,1].map(k => { const a = z.corners.map(c => c[k]); return Math.min(...a) + Math.random() * (Math.max(...a) - Math.min(...a)); });
+      if (z.zone === 'circle' ? metres(z.centre, pts) <= z.radius * .7 : inside(pts, z.corners)) { end = pts; break; }
+    }
+  }
+  r.gkRaw = b64(crypto.getRandomValues(new Uint8Array(32)));
+  r.gkey = await aes(unb64(r.gkRaw));
+  r.wrapped = {}; r.pos = {}; r.ping = null; r.chat = []; r.unread = 0;
+  Object.assign(s, {phase:'started', round:(s.round || 0) + 1, startAt: Date.now(), el:0, endAt:end, ping:null, pingN:0, winner:null, wraps:{}});
+  await wrapKeys(r);
+  starting = false;
+  publish(); render();
+}
+function finish(winner){
+  const s = room.state;
+  s.phase = 'ended'; s.winner = winner; s.ping = null; s.wraps = {};
+  publish(); render();
+}
+function catchHider(p, how){
+  const s = room.state;
+  p.at = Date.now() - s.startAt; p.exp = false; delete p.out;
+  if (how === 'tag' && s.set.mode === 'infection') { p.role = 'h'; p.caught = true; }
+  else p.st = how === 'tag' ? 'tagged' : 'out';
+}
+let judging = false;
+async function referee(){
+  const r = room, s = r.state, z = s.set;
+  if (judging) return;
+  judging = true;
+  const el = Date.now() - s.startAt, head = z.head * 60e3;
+  const free = () => s.players.filter(p => p.role === 'h' ? false : p.st === 'in');
+  const before = JSON.stringify(s.players);
+  const zone = el >= head && zoneShape(s, el);
+  if (zone) for (const p of free()) {
+    const q = p.id === me.id ? fix && {p: fix.p, a: fix.acc, seen: fix.at} : r.pos[p.id];
+    if (!q || Date.now() - q.seen > 20e3) continue;                 // no fresh GPS: do not punish
+    if (metresOutside(q.p, zone) > Math.min(q.a, 30)) {
+      p.out ??= el; p.exp = el - p.out >= SHOW_OUT;
+      if (el - p.out >= KILL_OUT) catchHider(p, 'zone');
+    } else { delete p.out; p.exp = false; }
+  }
+  const n = z.ping > 0 && el > head ? Math.floor((el - head) / (z.ping * 60e3)) : 0;
+  if (n > s.pingN) {
+    s.pingN = n;
+    const pos = {};
+    for (const p of free()) { const q = p.id === me.id ? fix && {p: fix.p} : r.pos[p.id]; if (q) pos[p.id] = q.p; }
+    s.ping = b64(await seal(r.gkey, {at: el, pos}));
+  }
+  judging = false;
+  if (room !== r || s.phase !== 'started') return;
+  if (!free().length) return finish('h');
+  if (el >= head + z.mins * 60e3) return finish('s');
+  if (before !== JSON.stringify(s.players)) publish();
+}
+
+/* ---------- who am I, and what may I see ---------- */
+function myPlayer(){
+  const s = room.state, p = s.players.find(q => q.id === me.id);
+  if (!p) return null;
+  const tagged = room.taggedRound === s.round && p.role === 's' && p.st === 'in';
+  if (!tagged) return p;
+  return s.set.mode === 'infection' ? {...p, pending:true} : {...p, st:'tagged'};
+}
+const isOut = p => p.st !== 'in';
+const team = () => { const p = room && myPlayer(); return !p || isOut(p) || p.pending ? null : p.role; };
+
+/* ---------- chat ---------- */
+async function onChat(channel, bytes){
+  const r = room;
+  if (!r.gkey || team() !== channel) return;
+  const m = await unseal(r.gkey, bytes);
+  if (!m || room !== r) return;
+  r.chat.push({...m, c: channel});
+  if (r.chat.length > 100) r.chat.shift();
+  if ($('sheet').hidden && m.i !== me.id) { r.unread++; navigator.vibrate?.(60); }
+  drawChat(); drawGame();
+}
+function drawChat(){
+  const t = team();
+  $('sheetTitle').textContent = t === 'h' ? 'Hunters chat' : 'Hiders chat';
+  $('msgs').replaceChildren(...room.chat.filter(m => m.c === t).map(m => {
+    const d = document.createElement('div'); d.className = 'bubble' + (m.i === me.id ? ' mine' : '');
+    const n = document.createElement('small'); n.textContent = m.i === me.id ? 'You' : m.n;
+    const x = document.createElement('span'); x.textContent = m.t;
+    d.append(n, x); return d;
+  }));
+  $('msgs').scrollTop = $('msgs').scrollHeight;
+}
+async function sendChat(e){
+  e.preventDefault();
+  const t = team(), text = $('chatInput').value.trim().slice(0,200);
+  if (!t || !text || !room.gkey) return;
+  $('chatInput').value = '';
+  publishTo('chat/' + t, await seal(room.gkey, {i: me.id, n: me.name, t: text}));
+}
+
+/* ---------- game map ---------- */
+let gmap, glayer, gtiles, gkind, gzoom = false, heat = '';
+function makeGameMap(){
+  gmap = L.map('gmap', {zoomControl:false, rotate:true, rotateControl:false, touchRotate:false, bearing:0}).setView([20.6, 79], 17);
+  glayer = L.layerGroup().addTo(gmap);
+  gmap.on('dragstart', () => { follow = false; drawGame(); });
+}
+// turn the map so the way you are facing is at the top
+function turnMap(){
+  if (!gmap || !$('game').classList.contains('on')) return;
+  const b = facing && follow && heading !== null ? (360 - heading) % 360 : 0;
+  if (Math.abs(((b - gmap.getBearing() + 540) % 360) - 180) > 1.5) gmap.setBearing(b);
+  $('myArrow')?.style.setProperty('transform', `rotate(${((heading || 0) + b) % 360}deg)`);
+}
+// update markers in place so names do not flicker on every redraw
+const layers = new Map();
+let used;
+function keep(key, make, update){
+  let l = layers.get(key);
+  if (!l) { l = make().addTo(glayer); layers.set(key, l); } else update?.(l);
+  used.add(key);
+  return l;
+}
+function tag(key, pt, colour, label, big){
+  keep(key, () => L.circleMarker(pt, {radius: big ? 11 : 8, color:'#fff', weight:2, fillColor:colour, fillOpacity:1})
+    .bindTooltip(esc(label), {permanent:true, direction:'top', offset:[0,-8]}),
+    l => { l.setLatLng(pt); l.setStyle({fillColor:colour}); l.setTooltipContent(esc(label)); });
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const clock = ms => { const n = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(n / 60) + ':' + String(n % 60).padStart(2,'0'); };
+
+function renderGame(){
+  if (show('game') !== false) { if (!gmap) makeGameMap(); gmap.invalidateSize(); follow = true; gzoom = false; }
+  drawGame();
+}
+function drawGame(){
+  if (!room || room.state.phase !== 'started' || !$('game').classList.contains('on') || !gmap) return;
+  const s = room.state, z = s.set, p = myPlayer();
+  if (!p) return;
+  const el = Date.now() - (room.host ? s.startAt : room.startAt), head = z.head * 60e3, hiding = el < head;
+  if (!Number.isFinite(el)) { $('gWarn').textContent = 'Waiting for the host. If this stays, everyone should reload.'; return; }
+  const out = isOut(p), hider = p.role === 's';
+
+  const kind = z.map === 'satellite' ? 'sat' : 'street';
+  if (kind !== gkind) {
+    gtiles?.remove(); gkind = kind;
+    gtiles = L.tileLayer(kind === 'sat'
+      ? 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
+      : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      {maxNativeZoom: kind === 'sat' ? 18 : 19, maxZoom:20, referrerPolicy:'strict-origin-when-cross-origin',
+       attribution: kind === 'sat' ? 'Imagery © Esri' : '© OpenStreetMap'}).addTo(gmap);
+  }
+  $('gmap').classList.toggle('night', z.map === 'night');
+
+  $('gRole').textContent = out ? (p.st === 'out' ? 'Out of zone' : 'Caught') : hider ? 'Hider' : 'Hunter';
+  $('gRole').className = 'pill ' + p.role;
+  $('gClock').textContent = clock(hiding ? head - el : head + z.mins * 60e3 - el);
+  const left = s.players.filter(q => q.role === 's' && q.st === 'in').length;
+  let info = hiding ? (hider ? 'Head start: go and hide' : 'Head start: wait here') : left + (left === 1 ? ' hider' : ' hiders') + ' still free';
+  if (!hiding && z.ping > 0) info += ', ping in ' + clock(head + (Math.floor((el - head) / (z.ping * 60e3)) + 1) * z.ping * 60e3 - el);
+  $('gInfo').textContent = info;
+  let warn = geoError || (!fix ? 'Finding your location…' : fix.acc > 30 ? 'Weak GPS, about ' + Math.round(fix.acc) + ' m off. Move into the open.' : '');
+  if (p.pending) warn = 'Telling the host you were tagged…';
+  if (!out && hider && p.out != null) warn = 'Outside the zone! Out in ' + clock(KILL_OUT - (el - p.out)) + (p.exp ? '. Hunters can see you.' : '');
+  if (!room.host && Date.now() - room.heard > AWAY_MS) warn = 'The host is away. Their screen must stay on.';
+  if (!room.client.connected) warn = 'Reconnecting…';
+  $('gWarn').textContent = warn;
+
+  // warmth meter: distance band to the nearest hunter, never a direction
+  $('meter').hidden = out || !hider;
+  if (!$('meter').hidden) {
+    let d = Infinity;
+    if (fix) for (const q of s.players) {
+      const at = room.pos[q.id];
+      if (q.role === 'h' && at && Date.now() - at.seen < 15e3) d = Math.min(d, metres(fix.p, at.p));
+    }
+    const now = d === Infinity ? '' : d <= HOT ? 'hot' : d <= WARM ? 'warm' : 'cold';
+    if (now === 'hot' && heat !== 'hot') navigator.vibrate?.([200,100,200]);
+    heat = now; $('meter').dataset.level = now;
+    $('meterText').textContent = now ? {cold:'Cold: no hunter close', warm:'Warm: a hunter is near', hot:'Hot: a hunter is very close'}[now] : 'No hunter signal yet';
+  }
+
+  used = new Set();
+  const zone = zoneShape(s, el), style = {color:'#7a4dff', weight:4, fill:false, interactive:false};
+  if (zone?.c) keep('zc', () => L.circle(zone.c, {radius: zone.r, ...style}), l => l.setLatLng(zone.c).setRadius(zone.r));
+  if (zone?.pts) keep('zp', () => L.polygon(zone.pts, style), l => l.setLatLngs(zone.pts));
+  for (const q of s.players) {
+    const at = room.pos[q.id];
+    if (q.id === me.id || !at) continue;
+    const mate = q.role === p.role && q.st === 'in', exposed = !hider && q.role === 's' && q.exp;
+    if (!(out || mate || exposed)) continue;
+    const age = Date.now() - at.seen;
+    tag('p' + q.id, at.p, q.role === 'h' ? '#ff6b5e' : '#3bb8ff', q.name + (exposed ? ' (outside zone)' : age > 15e3 ? ' (' + clock(age) + ' ago)' : ''));
+  }
+  if (!out && !hider && room.ping) for (const [id, pt] of Object.entries(room.ping.pos)) {
+    const q = s.players.find(x => x.id === id);
+    if (q && q.role === 's' && q.st === 'in' && !q.exp) tag('g' + id, pt, '#ffc46b', q.name + ', ' + clock(el - room.ping.at) + ' ago', true);
+  }
+  if (!fix && follow && !gzoom && zone) gmap.setView(zone.c || middle(zone.pts), 17, {animate:false});
+  if (fix) {
+    keep('acc', () => L.circle(fix.p, {radius: fix.acc, stroke:false, fillColor:'#2f7bff', fillOpacity:.14, interactive:false}),
+      l => l.setLatLng(fix.p).setRadius(fix.acc));
+    keep('me', () => L.marker(fix.p, {interactive:false, icon: L.divIcon({className:'', iconSize:[34,34], html:'<div id="myArrow" class="arrow"></div>'})}),
+      l => l.setLatLng(fix.p));
+    $('myArrow')?.classList.toggle('plain', heading === null);
+    if (follow) gmap.setView(fix.p, gzoom ? gmap.getZoom() : 18, {animate:false}), gzoom = true;
+  }
+  for (const [key, l] of layers) if (!used.has(key)) { l.remove(); layers.delete(key); }
+  turnMap();
+
+  $('tagBtn').hidden = out || !hider || p.pending;
+  $('chatBtn').hidden = !team();
+  if (!team()) $('sheet').hidden = true;
+  $('chatBtn').textContent = 'Team chat' + (room.unread ? ' (' + room.unread + ')' : '');
+  $('viewBtn').textContent = !follow ? 'Recentre' : facing ? 'North up' : 'Face forward';
+  $('endBtn').hidden = !room.host;
+}
+function renderEnd(){
+  show('ended');
+  const s = room.state;
+  $('winTitle').textContent = s.winner === 'h' ? 'Hunters win' : s.winner === 's' ? 'Hiders win' : 'Round stopped';
+  $('results').replaceChildren(...s.players.map(p => {
+    const li = document.createElement('li'), b = document.createElement('b'), n = document.createElement('small');
+    b.textContent = p.name;
+    n.textContent = p.base === 'h' ? 'Hunter' : p.caught || p.st === 'tagged' ? 'Caught at ' + clock(p.at) : p.st === 'out' ? 'Left the zone' : 'Survived';
+    li.append(b, n); return li;
+  }));
+  $('againBtn').hidden = !room.host;
+}
+function backToLobby(){
+  const s = room.state;
+  s.phase = 'lobby';
+  s.players.forEach(p => { p.role = p.base || p.role; delete p.caught; delete p.st; delete p.out; p.exp = false; });
+  delete $('startTitle').dataset.done;
+  publish(); render();
+}
+
+$('gpsBtn').onclick = retryGeo;
+checkForUpdate();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForUpdate(); });
+$('tagBtn').onclick = () => {
+  if (!confirm('Were you tagged? This cannot be undone.')) return;
+  room.taggedRound = room.state.round; save(); beat(); drawGame();
+};
+$('viewBtn').onclick = () => { startCompass(); if (!follow) follow = true; else facing = !facing; drawGame(); };
+$('chatBtn').onclick = () => { $('sheet').hidden = false; room.unread = 0; drawChat(); drawGame(); };
+$('closeChat').onclick = () => { $('sheet').hidden = true; $('chatInput').blur(); };
+$('chatForm').onsubmit = sendChat;
+$('endBtn').onclick = () => confirm('End the round for everyone?') && finish(null);
+$('againBtn').onclick = backToLobby;
+$('quitBtn').onclick = () => leave();
+// keep the chat box above the phone keyboard
+visualViewport?.addEventListener('resize', () => $('sheet').style.bottom = Math.max(0, innerHeight - visualViewport.height) + 'px');
+setInterval(() => {
+  if (!room || room.state.phase !== 'started') return;
+  if (room.host) referee();
+  drawGame(); sendPos();
+}, 1000);
+</script>
+</body>
+</html>
