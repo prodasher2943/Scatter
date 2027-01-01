@@ -187,7 +187,9 @@ button{border-radius:12px;font-size:16px;color:#17200b;min-height:44px;transitio
 #account [hidden],#friends [hidden]{display:none!important} #account form{display:grid;gap:8px} #account .authintro{margin:8px 0 16px} #account .authrow{display:flex;gap:8px;align-items:center} #account .authrow input{flex:1;min-width:0} #account .authrow button{width:auto} #accountNotice,#friendNotice{font-size:13px;min-height:20px} #accountGoogle{background:#fff;color:#202124} #account .authdivider{text-align:center;opacity:.65;font-size:12px;margin:12px 0} #friendsList{display:grid;gap:10px} .friendrow{padding:12px;border:1px solid #414641;border-radius:12px;display:grid;gap:8px} .friendrow button{font-size:13px;padding:9px} .friendactions{display:flex;gap:8px;flex-wrap:wrap} .friendactions button{flex:1} #friends form{display:flex;gap:8px} #friends form input{min-width:0;flex:1} #friends form button{width:auto}
 
 #friends,#account{max-width:480px;margin:auto} #friends header,#account header{margin-bottom:16px} #friends h2,#account h2{font-size:26px} #friends form{align-items:center;margin:12px 0} #friends .field{height:42px;padding:8px 12px;margin:0} #friends button,#account button,#invitePanel button{min-height:36px;height:auto;padding:8px 12px;font-size:13px;border-radius:9px} #friends .friendrow{display:flex;align-items:center;gap:10px;padding:10px;border:0;border-bottom:1px solid #343b32;border-radius:0} .friendavatar{width:38px;height:38px;flex:none;border-radius:12px;background:#303c26;color:#d3fa65;display:grid;place-items:center;font-weight:800} .friendidentity{flex:1;min-width:0;overflow-wrap:anywhere} .friendidentity small{display:block;color:#a9b3a3;font-size:11px} #friends .friendactions{flex:none;gap:5px} #friends .friendactions button{width:auto;flex:none} #friendRefresh{width:auto} #friends .socialhead{display:flex;align-items:center;justify-content:space-between;margin-top:16px} #friends .socialhead h3{margin:0;font-size:14px} #friendNotice:empty,#accountNotice:empty{display:none} #accountLogout,#accountRetry,#editProfile{width:auto;margin:8px 6px 0 0} #accountSummary{padding:16px;background:#20251f;border-radius:14px} #accountSummary strong{font-size:20px} #invitePanel{padding:12px;border:1px solid #414641;border-radius:12px;margin:8px 0} #invitePanel .friendrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px;border:0} #invitePanel button{width:auto} #friendDetail{padding:12px;background:#20251f;border-radius:12px;margin:10px 0} #friends [hidden],#account [hidden],#invitePanel[hidden]{display:none!important}
-#friends #inbox .invitecard{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:14px;margin:8px 0;background:#20251f;border:1px solid #414641;border-radius:12px} #inbox .friendidentity{min-width:0;overflow-wrap:break-word} #inbox .inviteactions{display:grid;grid-template-columns:1fr 1fr;gap:8px} #inbox .inviteactions button{width:100%;min-width:0} #inbox .inviteactions button:first-child{background:#d3fa65;color:#151815} .radiusnumber{width:100px;min-width:0} .replaycontrols{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin:10px 0} .replaycontrols input{width:100%;min-width:0} .replaycontrols button{width:auto;padding:8px} #rankList{display:grid;gap:8px;margin:12px 0} .rankrow{display:flex;justify-content:space-between;gap:10px;padding:10px;background:#252b23;border-radius:8px;overflow-wrap:anywhere} </style>
+#friends #inbox .invitecard{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:14px;margin:8px 0;background:#20251f;border:1px solid #414641;border-radius:12px} #inbox .friendidentity{min-width:0;overflow-wrap:break-word} #inbox .inviteactions{display:grid;grid-template-columns:1fr 1fr;gap:8px} #inbox .inviteactions button{width:100%;min-width:0} #inbox .inviteactions button:first-child{background:#d3fa65;color:#151815} .radiusnumber{width:100px;min-width:0} .replaycontrols{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin:10px 0} .replaycontrols input{width:100%;min-width:0} .replaycontrols button{width:auto;padding:8px} #rankList{display:grid;gap:8px;margin:12px 0} .rankrow{display:flex;justify-content:space-between;gap:10px;padding:10px;background:#252b23;border-radius:8px;overflow-wrap:anywhere} 
+#powerDock{display:flex;align-items:center;gap:8px;margin:4px 0}#powerDock[hidden],#powerBanner[hidden],#powerSpotsPanel[hidden]{display:none!important}#powerDock button{width:auto;min-height:36px;padding:7px 12px;font-size:12px;flex:0 0 auto}#powerDock small{min-width:0;flex:1;font-size:11px;line-height:1.3}#powerBanner{font-size:12px;padding:6px 9px;margin:5px 0;border-radius:7px;background:#303c26;color:#d3fa65;font-weight:700}#powerBanner.danger{background:#402725;color:#ffb0a5}#powerSpotsPanel .pair button{font-size:12px;padding:8px;min-height:36px}
+</style>
 <style>.social-tools,.dashboard-tools{display:flex!important;flex-wrap:wrap;gap:8px;justify-content:flex-start}.social-tools button,.dashboard-tools button{width:auto!important;flex:0 1 auto!important;min-height:40px;padding:9px 14px!important;font-size:13px!important}#accountStatus{font-size:12px;margin:4px 0 8px}#menu h2{margin-bottom:4px}.friendactions button{width:auto!important;min-height:36px;padding:7px 12px!important}</style></head>
 <body>
 
@@ -248,7 +250,7 @@ button{border-radius:12px;font-size:16px;color:#17200b;min-height:44px;transitio
   <fieldset id="form">
     <div class="seg" data-seg="mode"><button type="button" data-v="classic">Classic</button><button type="button" data-v="infection">Infection</button><button type="button" data-v="jail">Jail</button><button type="button" data-v="area">Capture Area</button></div>
     <p id="modeHelp" style="margin-top:10px;font-size:14px"></p>
-    <label class="opt">Voice chat<select data-set="voice"><option value="off">Disabled</option><option value="team">Team only</option><option value="public">Everyone</option></select></label><h3>Presets</h3>
+    <label class="opt">Voice chat<select data-set="voice"><option value="off">Disabled</option><option value="team">Team only</option><option value="public">Everyone</option></select></label><label class="opt">Power-ups<input type="checkbox" data-set="powerups"></label><div id="powerSpotsPanel" hidden><label class="opt">Spawn interval<select data-set="powerInterval"><option value="1">1 min</option><option value="2">2 min</option><option value="3">3 min</option><option value="4">4 min</option><option value="5">5 min</option></select></label><p id="powerSpotHint" style="font-size:12px"></p><div class="pair"><button type="button" id="placePower">Add safe spot</button><button type="button" id="undoPower">Undo</button></div></div><h3>Presets</h3>
     <div class="pair">
       <button type="button" class="ghost" data-preset="quick">Quick</button>
       <button type="button" class="ghost" data-preset="standard">Standard</button>
@@ -296,10 +298,10 @@ button{border-radius:12px;font-size:16px;color:#17200b;min-height:44px;transitio
   <div id="hud">
     <div class="top"><span id="gClock"></span><span id="gRole" class="pill"></span></div>
     <p id="gInfo"></p><div id="mapKey" aria-label="Map legend"></div><details id="gameRules"><summary>Rules & scoring</summary><p id="liveRules"></p></details>
-    <p id="gWarn" role="alert"></p>
+    <p id="gWarn" role="alert"></p><div id="powerBanner" role="status" hidden></div>
     <div id="meter"><div class="bars"><i></i><i></i><i></i></div><div id="meterText"></div></div>
   </div>
-  <div id="dock">
+  <div id="dock"><div id="powerDock" hidden><small id="powerHint"></small><button id="powerBtn" type="button">Collect</button></div>
     <div id="teamScores" hidden></div><div id="areaHud" hidden><p id="areaStatus"></p><button id="captureArea" hidden>Capture area</button></div><div id="jailHud" hidden style="background:var(--night);padding:8px;border-radius:10px"><strong id="jailBigCode" hidden></strong><p id="jailStatus" style="font-size:13px;margin:0"></p><div id="rescueControls" hidden><form id="rescueForm" style="display:flex;gap:6px"><input id="rescueCode" class="field" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" placeholder="Enter code to free" required aria-label="Rescue code"><button style="width:auto">Free player</button></form></div></div><button id="tagBtn" hidden>I got tagged</button>
     <div class="pair">
       <button id="chatBtn">Team chat</button><button id="gameMic" type="button" aria-label="Enable voice" style="flex:0 0 44px;width:44px;padding:0">🎙</button>
@@ -330,7 +332,7 @@ button{border-radius:12px;font-size:16px;color:#17200b;min-height:44px;transitio
 <script>
 'use strict';
 // Free public message relays, fine for a prototype. Codes starting 1-5 use the first, 6-9 the second.
-const VERSION = 181;
+const VERSION = 191;
 const MIN_PLAYERS = 3, MAX_PLAYERS = 12, AWAY_MS = 12000, ROOM_LIFE = 3 * 60 * 60e3;
 const COLOURS = ['#ffc46b','#8fd3ff','#ffa8c5','#a5e6b0','#c8b6ff','#ff9c8f','#7fe0d6','#e9e28a'];
 
@@ -380,7 +382,7 @@ const enc = new TextEncoder(), dec = new TextDecoder();
 const SERVER='wss://scatter-server.prodasher2943.workers.dev';
 function wire(r,type,data={}){if(r?.client.connected&&r.client.ws?.readyState===1){try{r.client.ws.send(JSON.stringify({type,...data}));}catch{r.client.ws.close();}}}
 function secret(){let k=localStorage.getItem('scatter-v15-secret');if(!k){k=crypto.randomUUID()+crypto.randomUUID();localStorage.setItem('scatter-v15-secret',k);}return k;}
-async function connectRoom(code,create=false){if(busy)return;setBusy(true,create?'create':'join');const r={code,host:false,state:null,pos:{},chat:[],unread:0,heard:Date.now(),client:{connected:false},closed:false};let retry=0,timer,dialing=false;const c=r.client;c.end=()=>{r.closed=true;clearTimeout(timer);c.ws?.close();};c.reconnect=()=>{if(!r.closed&&(!c.ws||c.ws.readyState>1)){clearTimeout(timer);dial();}};async function dial(){if(r.closed||dialing||c.ws?.readyState===0||c.ws?.readyState===1)return;dialing=true;let token=null;try{token=await window.scatterToken?.();}catch{dialing=false;if(!r.state){c.end();fail('Account connection failed. Retry.');return;}timer=setTimeout(dial,3000);return;}dialing=false;if(r.closed)return;const ws=c.ws=new WebSocket(SERVER+'/room/'+code);const timeout=setTimeout(()=>ws.close(),12000);ws.onopen=()=>ws.send(JSON.stringify({type:'join',create:create&&!r.state,name:me.name,secret:secret(),token,version:VERSION}));ws.onmessage=e=>{if(c.ws!==ws||r.closed)return;let d;try{d=JSON.parse(e.data);}catch{return;}if(d.type==='error'){if(!r.state){c.end();fail(d.message);}else if(/Room expired|Room not found|Old room|removed/i.test(d.message)){c.end();closeRoom();show('menu');fail(d.message);}else toast(d.message);return;}if(d.type==='removed'){c.end();if(room===r)closeRoom();fail(d.message);return;}if(d.type==='voiceToken'||d.type==='voiceError'){voiceMessage(d,r);return;}if(d.type==='chat'){if(room!==r)return;r.chat.push(d.message);if(r.chat.length>100)r.chat.shift();if($('sheet').hidden)r.unread++;drawChat();return;}if(d.type!=='state')return;clearTimeout(timeout);retry=0;c.connected=true;const first=!r.state,oldRound=r.state?.round;r.state=d.state;r.host=d.owner===d.id;me.id=d.id;r.pos=d.pos;for(const q of Object.values(r.pos))q.seen+=Date.now()-d.state.ts;r.ping=d.ping;r.warmth=d.warmth;r.heard=Date.now();r.startAt=Date.now()-(d.state.el||0);if(d.state.phase==='lobby')delete $('startTitle').dataset.done;if(oldRound!==d.state.round){r.chat=[];r.taggedRound=0;r.jailRequest=null;r.areaRequest=null;}if(first){$('invitePanel').hidden=true;$('invitePanel').replaceChildren();room=r;known=new Set();settingsOpen=false;setBusy(false);$('codeInput').value='';drawCode();startGeo();r.timer=setInterval(beat,2000);history.replaceState(null,'',location.pathname);}save();render();};ws.onclose=e=>{clearTimeout(timeout);if(c.ws!==ws)return;if(e.code===4001){c.end();if(room===r)closeRoom();fail('Room opened on another tab or device.');return;}c.connected=false;voiceStop(false);if(r.closed)return;if(!r.state&&retry>=3){c.end();fail('Server unavailable. Try again.');return;}if(room===r)render();timer=setTimeout(dial,Math.min(10000,1000*2**Math.min(retry++,3)));};ws.onerror=()=>ws.close();}dial();}
+async function connectRoom(code,create=false){if(busy)return;setBusy(true,create?'create':'join');const r={code,host:false,state:null,pos:{},chat:[],unread:0,heard:Date.now(),client:{connected:false},closed:false};let retry=0,timer,dialing=false;const c=r.client;c.end=()=>{r.closed=true;clearTimeout(timer);c.ws?.close();};c.reconnect=()=>{if(!r.closed&&(!c.ws||c.ws.readyState>1)){clearTimeout(timer);dial();}};async function dial(){if(r.closed||dialing||c.ws?.readyState===0||c.ws?.readyState===1)return;dialing=true;let token=null;try{token=await window.scatterToken?.();}catch{dialing=false;if(!r.state){c.end();fail('Account connection failed. Retry.');return;}timer=setTimeout(dial,3000);return;}dialing=false;if(r.closed)return;const ws=c.ws=new WebSocket(SERVER+'/room/'+code);const timeout=setTimeout(()=>ws.close(),12000);ws.onopen=()=>ws.send(JSON.stringify({type:'join',create:create&&!r.state,name:me.name,secret:secret(),token,version:VERSION}));ws.onmessage=e=>{if(c.ws!==ws||r.closed)return;let d;try{d=JSON.parse(e.data);}catch{return;}if(d.type==='error'){if(!r.state){c.end();fail(d.message);}else if(/Room expired|Room not found|Old room|removed/i.test(d.message)){c.end();closeRoom();show('menu');fail(d.message);}else toast(d.message);return;}if(d.type==='removed'){c.end();if(room===r)closeRoom();fail(d.message);return;}if(d.type==='voiceToken'||d.type==='voiceError'){voiceMessage(d,r);return;}if(d.type==='chat'){if(room!==r)return;r.chat.push(d.message);if(r.chat.length>100)r.chat.shift();if($('sheet').hidden)r.unread++;drawChat();return;}if(d.type!=='state')return;clearTimeout(timeout);retry=0;c.connected=true;const first=!r.state,oldRound=r.state?.round;r.state=d.state;r.host=d.owner===d.id;me.id=d.id;r.power=d.power;r.pos=d.pos;for(const q of Object.values(r.pos))q.seen+=Date.now()-d.state.ts;r.ping=d.ping;r.warmth=d.warmth;r.heard=Date.now();r.startAt=Date.now()-(d.state.el||0);if(d.state.phase==='lobby')delete $('startTitle').dataset.done;if(oldRound!==d.state.round){r.chat=[];r.taggedRound=0;r.jailRequest=null;r.areaRequest=null;}if(first){$('invitePanel').hidden=true;$('invitePanel').replaceChildren();room=r;known=new Set();settingsOpen=false;setBusy(false);$('codeInput').value='';drawCode();startGeo();r.timer=setInterval(beat,2000);history.replaceState(null,'',location.pathname);}save();render();};ws.onclose=e=>{clearTimeout(timeout);if(c.ws!==ws)return;if(e.code===4001){c.end();if(room===r)closeRoom();fail('Room opened on another tab or device.');return;}c.connected=false;voiceStop(false);if(r.closed)return;if(!r.state&&retry>=3){c.end();fail('Server unavailable. Try again.');return;}if(room===r)render();timer=setTimeout(dial,Math.min(10000,1000*2**Math.min(retry++,3)));};ws.onerror=()=>ws.close();}dial();}
 
 /* ---------- keeping every phone on the same version ---------- */
 function wrongVersion(theirs){
@@ -453,10 +455,12 @@ function pin(at, end, draggable, moved){
   const m = L.marker(at, {draggable, icon: L.divIcon({className:'pin' + (end ? ' end' : ''), iconSize:[22,22]})}).addTo(shapes);
   if (moved) m.on('dragend', () => { const p = m.getLatLng(); moved([p.lat, p.lng]); });
 }
+let placingPower=false;
 function mapTap(e){
   if (!room?.host) return;
   const z = room.state.set, pt = [e.latlng.lat, e.latlng.lng];
   if (map.getZoom() < 12) return toast('Tap Use my location, or zoom in first.');
+  if(placingPower&&z.powerups){const spots=z.powerSpots||[];if(spots.length>=8||!(z.zone==='circle'?z.centre&&metres(pt,z.centre)<=z.radius:z.corners.length>=3&&inside(pt,z.corners))||spots.some(q=>metres(q,pt)<40))return toast('Choose a safe spot inside the zone, 40 m from other spots.');placingPower=false;return change({powerSpots:[...spots,pt]});}
   if(z.mode==='area'&&placingArea){const areas=z.areas||[];if(areas.length>=8||!areaFits(pt,z)||areas.some(a=>metres(a,pt)<2*(z.areaRadius||30)+20))return toast('Choose a spot inside the zone, with 20 m clearance between areas.');placingArea=false;return change({areas:[...areas,pt]});}
   if(z.mode==='jail' && placingJail){if(z.jailShape==='drawn'){if(z.jailCorners.length>=20)return toast('Maximum 20 jail corners');return change({jailCorners:[...z.jailCorners,pt]});}placingJail=false;return change({jail:pt});}
   if (z.shrink && z.end === 'placed' && (z.zone === 'circle' ? z.centre : z.corners.length > 2) && (z.zone === 'circle' ? metres(z.centre, pt) <= z.radius : inside(pt, z.corners)))
@@ -484,7 +488,7 @@ function drawMap(){
     tiles.addTo(map);
   }
   $('map').classList.toggle('night', z.map === 'night');
-  const key = JSON.stringify([placingJail,z.zone, z.radius, z.centre, z.corners, z.end, z.endSpot, z.mode, z.jail, z.jailShape,z.jailCorners,z.jailRadius,z.areaRadius,z.areas, room.host, room.code]);
+  const key = JSON.stringify([z.powerups,z.powerSpots,placingJail,z.zone, z.radius, z.centre, z.corners, z.end, z.endSpot, z.mode, z.jail, z.jailShape,z.jailCorners,z.jailRadius,z.areaRadius,z.areas, room.host, room.code]);
   if (key === mapKey) return;
   const first = !mapKey.includes(room.code);
   mapKey = key; shapes.clearLayers();
@@ -504,6 +508,7 @@ function drawMap(){
     if (first) map.fitBounds(L.latLngBounds(z.corners), {animate:false, maxZoom:17});
   }
   if (z.zone === 'drawn' && !z.corners.length && z.centre && first) map.setView(z.centre, 16, {animate:false});
+  if(z.powerups)(z.powerSpots||[]).forEach((pt,i)=>L.circleMarker(pt,{radius:7,color:'#d3fa65',fillColor:'#303c26',fillOpacity:1}).bindTooltip('Pickup spot '+(i+1),{permanent:true}).addTo(shapes));
   const spot = z.endSpot || (z.zone === 'circle' ? z.centre : z.corners.length > 2 ? middle(z.corners) : null);
   if (z.shrink && z.end === 'placed' && spot) pin(spot, true, room.host, placeEnd);
   if(z.mode==='jail'&&z.jailShape==='drawn') (z.jailCorners||[]).forEach((pt,i)=>L.circleMarker(pt,{radius:6,color:'#ff9e32',weight:2,fillColor:'#ffc46b',fillOpacity:1,interactive:false}).addTo(shapes));
@@ -521,6 +526,7 @@ function renderSettings(){
     if (el.type === 'checkbox') el.checked = z[el.dataset.set];
     else if (el !== document.activeElement) el.value = z[el.dataset.set];
   });
+  $('powerSpotsPanel').hidden=!z.powerups;$('powerSpotHint').textContent=placingPower?'Tap a safe, accessible spot on the map.':(z.powerSpots||[]).length+' / 8 safe spots · minimum 2, 40 m apart. Avoid roads and private property.';
   $('modeHelp').textContent = modeText[z.mode];
   const fixed=['jail','area'].includes(z.mode); document.querySelector('[data-set="shrink"]').closest('label').hidden=fixed; const endSeg=document.querySelector('[data-seg="end"]');endSeg.hidden=fixed||!z.shrink;endSeg.previousElementSibling.hidden=endSeg.hidden;document.querySelector('[data-seg="zone"] [data-v="off"]').hidden=true;
   const maxHunters=Math.max(1,present().length-(z.mode==='area'?2:1));for(const o of document.querySelector('[data-set="hunters"]').options)o.disabled=Number(o.value)>maxHunters;
@@ -641,7 +647,7 @@ function voiceSync(){const ch=desiredVoice();if(voiceChannel&&voiceChannel!==ch)
 async function voiceMessage(d,r){if(r!==room||!voiceWanted)return;if(d.type==='voiceError'){voicePending=0;voiceRetry=Date.now()+3000;voiceError=d.message;if(!d.retry)voiceWanted=false;voiceSync();return;}if(d.channel!==desiredVoice()||voiceClient||!voicePending)return;voicePending=0;const epoch=++voiceEpoch;voiceChannel=d.channel;let c;try{const sdk=await import('https://cdn.jsdelivr.net/npm/livekit-client@2.15.6/+esm');if(epoch!==voiceEpoch||d.channel!==desiredVoice())return;c=new sdk.Room({audioCaptureDefaults:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},publishDefaults:{audioPreset:sdk.AudioPresets.speech}});voiceClient=c;c.on(sdk.RoomEvent.TrackSubscribed,track=>{if(track.kind==='audio'&&voiceClient===c){const a=track.attach();a.autoplay=true;document.body.append(a);voiceAudio.set(track.sid,a);}});c.on(sdk.RoomEvent.TrackUnsubscribed,track=>{track.detach().forEach(a=>a.remove());voiceAudio.delete(track.sid);});c.on(sdk.RoomEvent.ActiveSpeakersChanged,ps=>{if(voiceClient===c){voiceSpeakers=ps.map(p=>p.name||'Player');voiceSync();}});c.on(sdk.RoomEvent.Reconnecting,()=>{if(voiceClient===c){voiceReady=false;voiceError='Voice reconnecting…';voiceSync();}});c.on(sdk.RoomEvent.Reconnected,()=>{if(voiceClient===c){voiceReady=true;voiceError='';voiceSync();}});c.on(sdk.RoomEvent.Disconnected,()=>{if(voiceClient===c){voiceStop(false);voiceRetry=Date.now()+3000;voiceSync();}});await c.connect(d.url,d.token);if(epoch!==voiceEpoch){await c.disconnect();return;}voiceReady=true;voiceError='';try{await c.startAudio();}catch{voiceError='Tap mic to enable audio';}if(!voiceIntentMuted){try{await c.localParticipant.setMicrophoneEnabled(true);voiceMuted=false;}catch{voiceIntentMuted=true;voiceError='Tap mic to grant permission';}}voiceSync();}catch(e){if(epoch===voiceEpoch){voiceStop(false);voiceRetry=Date.now()+5000;voiceError='Voice connection failed · retrying';voiceSync();}if(c)await c.disconnect().catch(()=>{});}}
 async function toggleVoice(){voiceError='';if(!desiredVoice()||voiceBusy)return;if(!voiceReady){voiceWanted=true;voiceRetry=0;voiceSync();return;}const c=voiceClient,epoch=voiceEpoch;voiceBusy=true;voiceSync();try{await c.startAudio();await c.localParticipant.setMicrophoneEnabled(voiceMuted);if(epoch===voiceEpoch){voiceMuted=!voiceMuted;voiceIntentMuted=voiceMuted;}}catch{if(epoch===voiceEpoch)voiceError='Microphone or audio permission denied';}finally{if(epoch===voiceEpoch){voiceBusy=false;voiceSync();}}}
 $('gameMic').onclick=$('lobbyMic').onclick=toggleVoice;
-function closeRoom(){
+function closeRoom(){placingPower=false;
   voiceStop(true);
   if (!room) return;
   clearInterval(room.timer); clearInterval(countdown); countdown = null;
@@ -724,7 +730,7 @@ document.querySelectorAll('[data-seg]').forEach(g => g.onclick = e => {
 document.querySelectorAll('[data-set]').forEach(el => el.onchange = () => {
   if(el.type==='number'&&(!el.value||!el.checkValidity())){toast('Enter a whole number from '+el.min+' to '+el.max);el.value=room.state.set[el.dataset.set];return;}
   el.blur();
-  change({[el.dataset.set]: el.type === 'checkbox' ? el.checked : Number(el.value)});
+  change({[el.dataset.set]: el.type === 'checkbox' ? el.checked : (el.dataset.set==='voice'?el.value:Number(el.value))});
 });
 document.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => { change(PRESETS[b.dataset.preset]); toast(b.textContent + ' preset applied'); });
 $('saveBtn').onclick = () => {
@@ -855,7 +861,7 @@ function jailShape(z){return z.jailShape==='drawn'?(z.jailCorners?.length>=3?{pt
 function jailDistance(pt,z){const shape=jailShape(z);return shape?metresOutside(pt,shape):Infinity;}
 function validJail(z){const j=jailShape(z);if(!j)return false;if(j.c)return areaFits(j.c,z,j.r);const p=j.pts;if(!fits(p)||p.length<3)return false;const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);const intersects=(a,b,c,d)=>cross(a,b,c)*cross(a,b,d)<=0&&cross(c,d,a)*cross(c,d,b)<=0;let area=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];area+=cross(p[0],a,b);if(metres(a,b)<1||!areaFits(a,z,0))return false;for(let k=i+2;k<p.length;k++){if(i===0&&k===p.length-1)continue;if(intersects(a,b,p[k],p[(k+1)%p.length]))return false;}const zone=zoneShape({set:z},0);if(zone.pts){for(let k=0;k<zone.pts.length;k++)if(intersects(a,b,zone.pts[k],zone.pts[(k+1)%zone.pts.length]))return false;}}return Math.abs(area)>1e-10;}
 function areaFits(pt,z,r=z.areaRadius||30){const shape=zoneShape({set:z},0);if(!shape)return false;if(shape.c)return metres(pt,shape.c)+r<=shape.r;return inside(pt,shape.pts)&&shape.pts.every((a,i)=>{const b=shape.pts[(i+1)%shape.pts.length],k=111320*Math.cos(pt[0]*Math.PI/180),x=(a[1]-pt[1])*k,y=(a[0]-pt[0])*111320,dx=(b[1]-a[1])*k,dy=(b[0]-a[0])*111320,t=Math.max(0,Math.min(1,-(x*dx+y*dy)/(dx*dx+dy*dy||1)));return Math.hypot(x+t*dx,y+t*dy)>=r;});}
-$('placeArea').onclick=()=>{placingArea=true;renderSettings();};$('undoArea').onclick=()=>{placingArea=false;change({areas:(room.state.set.areas||[]).slice(0,-1)});};
+$('placeArea').onclick=()=>{placingPower=false;placingArea=true;renderSettings();};$('undoArea').onclick=()=>{placingArea=false;change({areas:(room.state.set.areas||[]).slice(0,-1)});};
 function playerFix(p){return p.id===me.id?fix&&{p:fix.p,a:fix.acc,seen:fix.at}:room.pos[p.id];}
 function goodFix(q){return q&&q.a<=20&&Date.now()-q.seen<15000;}
 function playersNear(p,q,d){const a=playerFix(p),b=playerFix(q);return goodFix(a)&&goodFix(b)&&metres(a.p,b.p)<=d;}
@@ -936,6 +942,7 @@ let gmap, glayer, gtiles, gkind, gzoom = false, heat = '';
 function makeGameMap(){
   gmap = L.map('gmap', {zoomControl:false, rotate:true, rotateControl:false, touchRotate:false, bearing:0}).setView([20.6, 79], 17);
   glayer = L.layerGroup().addTo(gmap);
+  gmap.on('click',e=>{if(!clonePlacement)return;clonePlacement=false;wire(room,'powerUse',{round:room.state.round,p:[e.latlng.lat,e.latlng.lng]});drawGame();});
   gmap.on('dragstart', () => { follow = false; drawGame(); });
 }
 // turn the map so the way you are facing is at the top
@@ -979,6 +986,12 @@ function renderGame(){
   if (show('game') !== false) { if (!gmap) makeGameMap(); gmap.invalidateSize(); follow = true; gzoom = false; }
   drawGame();
 }
+$('placePower').onclick=()=>{placingPower=true;placingArea=false;placingJail=false;renderSettings();};
+$('undoPower').onclick=()=>{placingPower=false;change({powerSpots:(room.state.set.powerSpots||[]).slice(0,-1)});};
+let powerNotice='',powerChoice=null,clonePlacement=false;
+const powerName=k=>({'clone':'Clone','reveal-hiders':'Reveal Hiders','reveal-hunters':'Reveal Hunters'}[k]||'Power-up');
+function drawPower(s,p,el){const w=room.power,now=s.startAt+el,valid=room.client.connected&&Date.now()-room.heard<15000,benefit=valid&&w?.benefit>now,warning=valid&&w?.warning>now;const banner=$('powerBanner'),dock=$('powerDock'),btn=$('powerBtn');banner.hidden=!benefit&&!warning;banner.classList.toggle('danger',!!warning);banner.textContent=[warning?'⚠ Your location revealed · '+clock(w.warning-now):'',benefit?'Reveal active · '+clock(w.benefit-now):''].filter(Boolean).join('  /  ');const notice=warning?room.code+':'+s.round+':'+w.warning:'';if(notice&&notice!==powerNotice){powerNotice=notice;if(prefs.vibrate)navigator.vibrate?.([180,80,180]);}dock.hidden=!s.set.powerups||p.st!=='in'||el<s.set.head*60000;powerChoice=null;if(dock.hidden)return;if(w?.held!=='clone'||!valid)clonePlacement=false;const name=powerName(w?.held);let nearest=null;for(const x of valid?w?.pickups||[]:[]){keep('pickup'+x.id,()=>L.circleMarker(x.p,{radius:10,color:'#d3fa65',weight:3,fillColor:'#303c26',fillOpacity:1}).bindTooltip('⚡ '+powerName(x.kind),{permanent:true}),()=>{});if(fix&&(!nearest||metres(fix.p,x.p)<metres(fix.p,nearest.p)))nearest=x;}if(w?.held){$('powerHint').textContent=clonePlacement?'Tap map to place clone':name+' ready · '+(w.held==='clone'?'3 min':'2 min');btn.textContent=clonePlacement?'Cancel':w.held==='clone'?'Place':'Activate';btn.disabled=!valid||(w.held!=='clone'&&!!benefit);powerChoice={type:'powerUse'};}else if(nearest){const d=fix?metres(fix.p,nearest.p):Infinity;$('powerHint').textContent=powerName(nearest.kind)+(Number.isFinite(d)?' · '+Math.round(d)+' m':' · waiting for GPS');btn.textContent='Collect';btn.disabled=!valid||!fix||fix.acc>20||Date.now()-fix.at>=15000||d>20;powerChoice={type:'powerCollect',id:nearest.id};}else{$('powerHint').textContent='⚡ Waiting for pickup';btn.textContent='Collect';btn.disabled=true;}if(benefit){for(const [id,trail] of Object.entries(w.trails||{})){const q=s.players.find(x=>x.id===id);if(!q)continue;const segments=[];let segment=[];for(const x of trail){if(segment.length&&x[0]-segment.at(-1)[0]>15000){segments.push(segment);segment=[];}segment.push(x);}if(segment.length)segments.push(segment);for(const past of [true,false]){const pts=segments.map(a=>{const i=a.findIndex(x=>x[0]>=w.started);return (past?(i<0?a:a.slice(0,i+1)):(i<0?[]:a.slice(Math.max(0,i-1)))).map(x=>x.slice(1,3));}).filter(a=>a.length>1);keep('trail'+id+past,()=>L.polyline(pts,{color:roleColor(q.role),weight:4,opacity:past?.55:.9,dashArray:past?'5 6':null,interactive:false}),l=>l.setLatLngs(pts));}}}}
+$('powerBtn').onclick=()=>{if(!powerChoice||$('powerBtn').disabled)return;if(room.power?.held==='clone'){clonePlacement=!clonePlacement;drawGame();return;}const {type,...data}=powerChoice;wire(room,type,{...data,round:room.state.round});};
 function drawGame(){
   if (!room || room.state.phase !== 'started' || !$('game').classList.contains('on') || !gmap) return;
   const s = room.state, z = s.set, p = myPlayer();
@@ -1033,17 +1046,21 @@ function drawGame(){
   const zone = zoneShape(s, el), style = {color:'#7a4dff', weight:4, fill:false, interactive:false};
   if (zone?.c) keep('zc', () => L.circle(zone.c, {radius: zone.r, ...style}), l => l.setLatLng(zone.c).setRadius(zone.r));
   if (zone?.pts) keep('zp', () => L.polygon(zone.pts, style), l => l.setLatLngs(zone.pts));
+  drawPower(s,p,el);
+  if(room.client.connected&&Date.now()-room.heard<15000&&!out)for(const c of room.power?.clones||[]){const label=c.name+(c.friendly?' · Clone':c.live?' · '+roleName(c.role):' · Last seen '+clock(el-c.at)+' ago');tag('pclone'+c.id,c.p,c.friendly?'#c3a0ff':c.live?roleColor(c.role):'#ffc46b',label,!c.live);if(c.live&&!c.friendly&&c.trail.length>1)keep('cloneTrail'+c.id,()=>L.polyline(c.trail.map(x=>x.slice(1)),{color:roleColor(c.role),weight:4,interactive:false}),l=>l.setLatLngs(c.trail.map(x=>x.slice(1))));}
+
   for (const q of s.players) {
     const at = room.pos[q.id];
     if (q.id === me.id || !at) continue;
     const mate = q.role === p.role && (q.st === 'in' || (z.mode==='jail' && hider)), exposed = !hider && q.role !== 'h' && q.exp;
-    if (!((out && z.mode!=='jail') || mate || exposed)) continue;
+    const revealed=room.client.connected&&Date.now()-room.heard<15000&&room.power?.benefit>s.startAt+el&&room.power.live?.[q.id];
+    if (!(mate || exposed || revealed)) continue;
     const age = Date.now() - at.seen;
     tag('p' + q.id, at.p, roleColor(q.role), q.name + ' · ' + (q.role==='h'?'Hunter':q.st==='transit'?'To jail':q.st==='jailed'?'Jailed':roleName(q.role)) + (exposed ? ' (outside zone)' : age > 15e3 ? ' (' + clock(age) + ' ago)' : ''));
   }
   if (!out && !hider && room.ping) for (const [id, pt] of Object.entries(room.ping.pos)) {
     const q = s.players.find(x => x.id === id);
-    if (q && q.role !== 'h' && q.st === 'in' && !q.exp) tag('g' + id, pt, '#ffc46b', q.name + ' · Last seen ' + clock(el - room.ping.at) + ' ago', true);
+    if (q && q.role !== 'h' && q.st === 'in' && !q.exp && !(room.power?.benefit>s.startAt+el&&room.power.live?.[id])) tag('g' + id, pt, '#ffc46b', q.name + ' · Last seen ' + clock(el - room.ping.at) + ' ago', true);
   }
   if (!fix && follow && !gzoom && zone) gmap.setView(zone.c || middle(zone.pts), 17, {animate:false});
   if (fix && Date.now()-fix.at<15000) {
@@ -1055,7 +1072,7 @@ function drawGame(){
     $('myArrow')?.classList.toggle('plain', heading === null);
     if (follow && !gzoom) {gmap.setView(fix.p,18,{animate:false});gzoom=true;}
   }
-  if(z.mode==='jail'&&z.jailShape==='drawn') (z.jailCorners||[]).forEach((pt,i)=>L.circleMarker(pt,{radius:6,color:'#ff9e32',weight:2,fillColor:'#ffc46b',fillOpacity:1,interactive:false}).addTo(shapes));
+  if(z.mode==='jail'&&z.jailShape==='drawn') (z.jailCorners||[]).forEach((pt,i)=>keep('jcorner'+i,()=>L.circleMarker(pt,{radius:6,color:'#ff9e32',weight:2,fillColor:'#ffc46b',fillOpacity:1,interactive:false}),l=>l.setLatLng(pt)));
   if(z.mode==='area')(z.areas||[]).forEach((a,i)=>{const owner=s.territories?.[i]?.owner,c=owner?roleColor(owner):'#e5e7e5',label='Area '+(i+1)+' · '+(owner?roleName(owner):'Neutral');keep('area'+i,()=>L.circle(a,{radius:z.areaRadius||30,color:c,fillOpacity:.25,interactive:false}).bindTooltip(label,{permanent:true}),l=>{l.setStyle({color:c});l.setTooltipContent(label);});});
   if(z.mode==='jail')keep('jail',()=>{const j=jailShape(z);return (j.c?L.circle(j.c,{radius:j.r,color:'#ffc46b',fillOpacity:.18,interactive:false}):L.polygon(j.pts,{color:'#ffc46b',fillOpacity:.18,interactive:false})).bindTooltip('JAIL',{permanent:true});},()=>{});
   for (const [key, l] of layers) if (!used.has(key)) { l.remove(); layers.delete(key); targets.delete(key); }
