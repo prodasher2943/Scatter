@@ -192,6 +192,22 @@ button{border-radius:12px;font-size:16px;color:#17200b;min-height:44px;transitio
 [data-seg="mode"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#traitorPanel button{width:auto;min-height:32px;padding:6px 10px;font-size:12px}#traitorPanel input,#traitorPanel select{min-height:34px;font-size:13px}#traitorInfo{font-size:12px;overflow-wrap:anywhere;margin-bottom:6px}
 
 #hud{padding:10px 12px}#hud #gInfo{font-size:12px}#hud #gWarn:empty{display:none}#dock{padding:8px;display:grid;gap:6px}#dock [hidden],#hud [hidden],#lobby [hidden]{display:none!important}#dock .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(65px,1fr));gap:5px}#dock .pair button{width:100%;min-width:0;height:44px;font-size:12px}#dock #gameMic{width:100%!important}#powerDock{background:#242b20;border:1px solid #526244;border-radius:9px;padding:8px;margin:0}#powerHint{font-size:12px!important;color:#e4ecd9}#powerDock button{background:#d3fa65;color:#17200e}#traitorPanel{background:#242923;border:1px solid #414b3d;border-radius:9px;max-height:24vh!important}#traitorPanel select,#traitorPanel input{width:100%;margin:6px 0}#traitorPanel button{flex:1;height:38px!important}#traitorInfo{font-size:12px;line-height:1.5;overflow-wrap:anywhere}#dock #traitorOpen{height:36px;background:#292e28;color:#e4ecd9;border:1px solid #424b3e}#gameVoiceStatus{white-space:normal!important;overflow-wrap:anywhere}#gameListen,#lobbyListen{background:#343c30;color:#e7f4d9;border:1px solid #657957;min-height:38px;font-size:12px}#gameListen{width:100%}#lobbyListen{width:auto;padding:0 10px}#mapKey{margin:4px 0}#gameRules{max-height:30vh;overflow:auto}.pickup-icon{background:#202b19;border:2px solid #d3fa65;border-radius:50%;color:#d3fa65;text-align:center;font:bold 15px/26px system-ui;box-shadow:0 1px 5px #0008}#dock #endBtn{background:#392b29;color:#ffd5cb}#dock #tagBtn{margin:0}#powerBanner{margin:4px 0}#mapLegend summary{font-size:11px;color:#c6cec0;cursor:pointer}#mapLegend{margin-top:3px}
+
+/* V21: field-kit visual system */
+:root{--night:#141713;--slate:#20251e;--line:#394237;--moon:#f3f5ed;--mist:#b0baaa;--torch:#d3fa65;--alert:#ff9e91}
+body{background:var(--night)}.screen:not(#game){max-width:480px;padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.screen.on:not(#game){animation:screen-in .22s ease-out both}@keyframes screen-in{from{opacity:.45;transform:translateY(6px)}to{opacity:1;transform:none}}
+header{gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}.brand{display:inline-flex;align-items:center;gap:9px;letter-spacing:-.04em}.brand:before{content:'';width:19px;height:19px;background:var(--torch);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%,50% 0,50% 24%,24% 50%,50% 76%,76% 50%,50% 24%)}
+button{transition:background-color .16s,border-color .16s,transform .12s,opacity .16s}button:not(:disabled):active{transform:scale(.97)}@media(hover:hover){button.ghost:not(:disabled):hover{background:#2a3225;border-color:#78886b}button:not(.ghost):not(.text):not(:disabled):hover{filter:brightness(1.06)}}
+#login .beam{display:none}#login .hero{padding-top:70px}#login .hero:before{content:'OUTDOOR MULTIPLAYER';display:block;color:var(--torch);font-size:11px;font-weight:700;letter-spacing:.17em;margin-bottom:14px}.hero h1{letter-spacing:-.075em}#login .hero:after{content:'';display:block;height:88px;margin-top:28px;background:repeating-radial-gradient(ellipse at 18% 110%,transparent 0 12px,#a8c67a35 13px 14px,transparent 15px 24px);border-bottom:1px solid var(--line)}
+#menu #hello{font-size:clamp(27px,7vw,38px);overflow-wrap:anywhere}#menu #createBtn{min-height:76px;text-align:left;padding:0 20px;font-size:21px;display:flex;align-items:center;justify-content:space-between}#createBtn:after{content:'↗';font-size:26px}#menu .or{margin:24px 0 16px}#menu .dashboard-tools{margin-top:12px}#menu .credit:first-of-type{margin-top:auto;padding-top:24px}#menu .social-tools{margin:12px 0 0}#menu .codebox span{border-radius:9px}
+#prefs h3,#guide h3,#settings h3{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--mist);margin-top:24px}#prefs .opt{min-height:56px}#prefs .opt small{display:block;color:var(--mist);font-size:12px;font-weight:400}input[type=checkbox]{accent-color:var(--torch)}
+#lobby #codeBtn{font-variant-numeric:tabular-nums;letter-spacing:.12em;border:1px solid #66764c;background:#232c1d;color:var(--torch)}#lobby #summaryBtn{border-color:#526046}#lobby li.new{animation:join-in .25s ease-out both}@keyframes join-in{from{opacity:.4;translate:0 5px}to{opacity:1;translate:0 0}}
+#settings .seg button{min-height:42px}#settings #map,#replayMap{border:1px solid var(--line)}#account .authintro h2{font-size:30px}#friends .friendavatar{border:1px solid #566547}
+#started #big{animation:count-in .35s cubic-bezier(.2,.8,.3,1) both;color:var(--torch);font-variant-numeric:tabular-nums}@keyframes count-in{from{scale:.85;opacity:.3}to{scale:1;opacity:1}}
+#hud,#dock{border:1px solid #4a5544;background:#171c16f5;box-shadow:0 3px 16px #0003}#hud #gClock{font-variant-numeric:tabular-nums;letter-spacing:-.045em}#hud.urgent #gClock{color:var(--alert)}#powerBanner{border-left:3px solid var(--torch)}#powerBanner.danger{border-left-color:var(--alert)}#powerDock{border:1px solid #637747;border-radius:9px;padding:8px;background:#252e20}#powerDock small{display:block;line-height:1.4}#traitorPanel{border:1px solid var(--line);border-radius:9px;background:var(--slate)}#traitorPanel select,#traitorPanel input{max-width:100%;width:100%;min-height:36px}#dock{max-height:48dvh;overflow-y:auto;overscroll-behavior:contain}#sheet:not([hidden]){animation:sheet-in .2s ease-out both}@keyframes sheet-in{from{opacity:.4;translate:0 8px}to{opacity:1;translate:0 0}}
+#ended #winTitle{font-size:clamp(32px,9vw,44px)!important;line-height:1.08}#ended .stat-tile{background:#20251e;border-radius:10px}#ended .stat-personal{background:#232b20;border-radius:9px}#toast:not([hidden]){animation:toast-in .18s ease-out both}@keyframes toast-in{from{opacity:.2}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
 </style>
 <style>.social-tools,.dashboard-tools{display:flex!important;flex-wrap:wrap;gap:8px;justify-content:flex-start}.social-tools button,.dashboard-tools button{width:auto!important;flex:0 1 auto!important;min-height:40px;padding:9px 14px!important;font-size:13px!important}#accountStatus{font-size:12px;margin:4px 0 8px}#menu h2{margin-bottom:4px}.friendactions button{width:auto!important;min-height:36px;padding:7px 12px!important}</style></head>
 <body>
@@ -207,7 +223,7 @@ button{border-radius:12px;font-size:16px;color:#17200b;min-height:44px;transitio
     <input id="name" class="field" maxlength="14" autocomplete="nickname" placeholder="What friends call you">
     <button>Continue as guest</button>
     <p class="msg" id="loginMsg" role="alert"></p>
-    <p style="font-size:13px;text-align:center">Version 20.0. Every phone should show the same number.</p>
+    <p style="font-size:13px;text-align:center">Version 21.0. Every phone should show the same number.</p>
   </form>
 </main>
 
@@ -224,11 +240,11 @@ button{border-radius:12px;font-size:16px;color:#17200b;min-height:44px;transitio
     </div>
     <button id="joinBtn" class="ghost" disabled>Join room</button>
   </form>
-  <p class="msg" id="menuMsg" role="alert"></p><div class="dashboard-tools"><button class="ghost" id="guideOpen">How to play <span>↗</span></button><button class="ghost" id="prefsOpen">Settings <span>↗</span></button></div><p class="credit">Made by Harshit Maurya · V20.2</p><p class="credit">Play outdoors in safe, accessible areas.</p>
+  <p class="msg" id="menuMsg" role="alert"></p><div class="dashboard-tools"><button class="ghost" id="guideOpen">How to play <span>↗</span></button><button class="ghost" id="prefsOpen">Settings <span>↗</span></button></div><p class="credit">Made by Harshit Maurya · V21.0</p><p class="credit">Play outdoors in safe, accessible areas.</p>
 </main>
 
 <main id="account" class="screen"><header><h2>Account</h2><button id="accountBack" class="text">Back</button></header><p id="accountNotice" role="status" aria-live="polite"></p><div id="accountAuth"><div class="authintro"><h2 id="authTitle">Welcome back.</h2><p>Find your friends. Get into the game.</p></div><button id="accountGoogle" type="button">G · Continue with Google</button><div class="authdivider">or use your email</div><form id="accountForm"><label for="accountEmail">Email</label><input class="field" id="accountEmail" type="email" autocomplete="email" required maxlength="254"><label for="accountPassword">Password</label><div class="authrow"><input class="field" id="accountPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="128"><button type="button" class="ghost" id="passwordToggle" aria-label="Show password">Show</button></div><button id="accountSubmit">Log in</button></form><button class="ghost" id="accountSwitch">Create account instead</button><button class="text" id="accountReset">Forgot password?</button></div><section id="accountSummary" hidden><strong id="profileLabel"></strong><p id="ownStats">Loading match records…</p><button id="editProfile" class="ghost">Edit username</button></section><form id="accountProfile" hidden><label for="accountUsername">Unique username (3–14 letters, digits or underscores)</label><input class="field" id="accountUsername" required minlength="3" maxlength="14" pattern="[a-zA-Z0-9_]{3,14}" autocomplete="nickname"><button>Save profile</button></form><form id="accountRecovery" hidden><label for="newPassword">New password</label><input class="field" id="newPassword" type="password" minlength="8" maxlength="128" required autocomplete="new-password"><button>Update password</button></form><button id="accountLogout" class="ghost" hidden>Log out</button><button id="accountRetry" class="ghost">Retry connection</button><p>Play as a guest anytime. Accounts unlock friends; New match records sync when signed in.</p></main><main id="friends" class="screen"><header><h2>Friends</h2><button id="friendsBack" class="text">Done</button></header><p>Find your crew by username.</p><div id="friendDetail" hidden></div><section id="inbox"></section><button id="rankOpen" class="ghost" type="button">Crew leaderboard</button><div id="rankList" hidden></div><form id="friendAdd"><input id="friendName" class="field" placeholder="Username" required maxlength="14" autocomplete="off" aria-label="Friend username"><button>Add</button></form><p id="friendNotice" role="status" aria-live="polite"></p><div class="socialhead"><h3>Your crew</h3><button id="friendRefresh" class="text">Refresh ↻</button></div><div id="friendsList"></div></main>
-<main id="guide" class="screen"><header><h2>How to play</h2><button class="text" id="guideClose">Done</button></header><p>Choose a safe public play area. Agree on gentle tags, never chase into traffic or private property. Stop if conditions become unsafe.</p><div id="guideModes"></div><h3>Getting started</h3><p>Create a room, invite friends with a code or QR, enable precise GPS and choose your teams. Keep Scatter open during the match. Internet is required. Locations and recorded routes are shared with room participants as needed for gameplay and replay.</p><h3>Map key</h3><div id="guideLegend"></div><p>Last-seen markers are snapshots, not live positions. GPS can be inaccurate. Never use the map as a substitute for looking around.</p></main><main id="prefs" class="screen"><header><h2>Settings</h2><button class="text" id="prefsClose">Done</button></header><h3>On this device</h3><label class="opt">Proximity vibration<input type="checkbox" id="prefVibrate"></label><label class="opt">Keep screen awake<input type="checkbox" id="prefWake"></label><label class="opt">Map appearance<select id="prefMap"><option value="room">Use room setting</option><option value="standard">Standard</option><option value="night">Night</option><option value="satellite">Satellite</option></select></label><p>Preferences are saved on this browser. Disabling wake lock can interrupt GPS and multiplayer when your phone locks.</p><h3>Personal records</h3><p id="careerSummary"></p><button class="ghost" id="clearCareer">Reset local records</button><h3>About Scatter</h3><p>Version 20.0 · Made by Harshit Maurya. Internet and GPS required. Independent game rooms are hosted on Cloudflare. Accounts optional. Multiplayer uses private game rooms.</p></main><main id="lobby" class="screen">
+<main id="guide" class="screen"><header><h2>How to play</h2><button class="text" id="guideClose">Done</button></header><p>Choose a safe public play area. Agree on gentle tags, never chase into traffic or private property. Stop if conditions become unsafe.</p><div id="guideModes"></div><h3>Getting started</h3><p>Create a room, invite friends with a code or QR, enable precise GPS and choose your teams. Keep Scatter open during the match. Internet is required. Locations and recorded routes are shared with room participants as needed for gameplay and replay.</p><h3>Map key</h3><div id="guideLegend"></div><p>Last-seen markers are snapshots, not live positions. GPS can be inaccurate. Never use the map as a substitute for looking around.</p></main><main id="prefs" class="screen"><header><h2>Settings</h2><button class="text" id="prefsClose">Done</button></header><h3>On this device</h3><label class="opt"><span>Game sounds<small>Interface and match cues · not voice chat</small></span><input type="checkbox" id="prefSound"></label><label class="opt"><span>Interface animations<small>Reduce decorative motion</small></span><input type="checkbox" id="prefMotion"></label><label class="opt">Proximity vibration<input type="checkbox" id="prefVibrate"></label><label class="opt">Keep screen awake<input type="checkbox" id="prefWake"></label><label class="opt">Map appearance<select id="prefMap"><option value="room">Use room setting</option><option value="standard">Standard</option><option value="night">Night</option><option value="satellite">Satellite</option></select></label><p>Preferences are saved on this browser. Disabling wake lock can interrupt GPS and multiplayer when your phone locks.</p><h3>Personal records</h3><p id="careerSummary"></p><button class="ghost" id="clearCareer">Reset local records</button><h3>About Scatter</h3><p>Version 21.0 · Made by Harshit Maurya. Internet and GPS required. Independent game rooms are hosted on Cloudflare. Accounts optional. Multiplayer uses private game rooms.</p></main><main id="lobby" class="screen">
   <header><span class="brand">Scatter</span><button class="text" id="leaveBtn">Leave room</button></header>
   <p>Room code</p>
   <button id="codeBtn" aria-label="Copy room code"></button>
@@ -335,7 +351,7 @@ button{border-radius:12px;font-size:16px;color:#17200b;min-height:44px;transitio
 <script>
 'use strict';
 // Free public message relays, fine for a prototype. Codes starting 1-5 use the first, 6-9 the second.
-const VERSION = 202;
+const VERSION = 210;
 const MIN_PLAYERS = 3, MAX_PLAYERS = 12, AWAY_MS = 12000, ROOM_LIFE = 3 * 60 * 60e3;
 const COLOURS = ['#ffc46b','#8fd3ff','#ffa8c5','#a5e6b0','#c8b6ff','#ff9c8f','#7fe0d6','#e9e28a'];
 
@@ -353,7 +369,7 @@ const store = {
 };
 const randomInt = (min, max) => min + crypto.getRandomValues(new Uint32Array(1))[0] % (max - min + 1);
 
-const prefs = {vibrate:true,wake:true,map:'room',...readLocal('scatter-prefs')};
+const prefs = {sound:true,motion:true,vibrate:true,wake:true,map:'room',...readLocal('scatter-prefs')};
 function readLocal(key){try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}}
 function writeLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}}
 const stored = store.get();
@@ -362,6 +378,17 @@ const saved = stored.v === VERSION ? stored : {id: stored.id, name: stored.name}
 const me = {id: saved.id || Array.from({length:4}, () => randomInt(1e8, 9e8).toString(36)).join(''), name: saved.name || ''};
 let room = null;        // {code, host, client, key, topic, state, seen, timer}
 let busy = false, known = new Set(), countdown = null, toastTimer;
+
+
+/* V21 sound engine: local synthesized cues, no media downloads or microphone access. */
+let fxContext=null,fxNodes=new Set(),fxSnapshot=null,fxLastTap=0;
+const fxNotes={tap:[[520,.045]],join:[[440,.08],[660,.09]],count:[[440,.11]],start:[[440,.08],[660,.08],[880,.16]],alert:[[330,.13],[260,.17]],pickup:[[660,.07],[880,.12]],ping:[[740,.08],[550,.08]],end:[[440,.12],[550,.12],[660,.24]],vote:[[520,.09],[620,.09]]};
+function fxUnlock(){if(!prefs.sound)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;fxContext??=new C();if(fxContext.state==='suspended')fxContext.resume().catch(()=>{});}catch{}}
+function fxPlay(kind){if(!prefs.sound||!fxContext||fxContext.state!=='running'||document.hidden)return;try{let at=fxContext.currentTime+.005;for(const [hz,len] of fxNotes[kind]||[]){const o=fxContext.createOscillator(),g=fxContext.createGain();o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(.001,at);g.gain.exponentialRampToValueAtTime(kind==='tap'?.025:.075,at+.012);g.gain.exponentialRampToValueAtTime(.001,at+len);o.connect(g);g.connect(fxContext.destination);fxNodes.add(o);o.onended=()=>{fxNodes.delete(o);o.disconnect();g.disconnect()};o.start(at);o.stop(at+len+.01);at+=len+.025;}}catch{}}
+function fxSilence(){for(const o of fxNodes){try{o.stop()}catch{}}fxNodes.clear();}
+function fxMotion(){document.documentElement.dataset.motion=prefs.motion?'on':'off';}
+function fxState(s,p){if(!room||!p)return;const key=room.code+':'+s.round,now={key,phase:s.phase,st:p.st,role:p.role,ping:s.pingN,held:room.power?.held,warning:!!(room.power?.warning>Date.now()),vote:!!(room.traitor?.vote&&!room.traitor.vote.done),players:s.players.filter(q=>!q.away).length};const old=fxSnapshot;fxSnapshot=now;if(!old||old.key!==key)return;if(now.phase!==old.phase){if(now.phase==='ended')fxPlay('end');return;}if(now.phase==='lobby'&&now.players>old.players)fxPlay('join');if(now.phase!=='started')return;if(now.st!==old.st||now.role!==old.role||now.warning&&!old.warning)fxPlay('alert');else if(now.held&&!old.held)fxPlay('pickup');else if(now.vote&&!old.vote)fxPlay('vote');else if(now.ping!==old.ping&&now.ping>0)fxPlay('ping');}
+fxMotion();document.addEventListener('pointerdown',fxUnlock,{passive:true});document.addEventListener('keydown',fxUnlock);document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(b&&!b.disabled&&performance.now()-fxLastTap>100){fxLastTap=performance.now();fxPlay('tap');}},true);
 
 function show(id){
   if ($(id).classList.contains('on')) return false;
@@ -553,6 +580,7 @@ function render(){
   voiceSync();
   if (!room) return;
   const s = room.state;
+  fxState(s,s.players.find(p=>p.id===me.id));
   syncDeadline(); keepAwake();
   if (s.phase !== 'lobby') settingsOpen = false;
   if (s.phase === 'ended') { clearInterval(countdown); countdown = null; return renderEnd(); }
@@ -632,11 +660,11 @@ function renderStarted(){
   let n = (Date.now() - room.startAt) < 6000 ? 3 : 0;
   const mine = myPlayer();
   const step = () => {
-    if (n > 0) { $('big').textContent = n--; $('startTitle').textContent = 'You are '+roleName(mine?.role); return; }
+    if (n > 0) { $('big').textContent = n--; fxPlay('count'); $('startTitle').textContent = 'You are '+roleName(mine?.role); return; }
     clearInterval(countdown); countdown = null;
     if (!room || room.state.phase !== 'started') return;
     $('startTitle').dataset.done = room.code + room.state.round;
-    navigator.vibrate?.(200);
+    if(prefs.vibrate)navigator.vibrate?.(200); fxPlay('start');
     renderGame();
   };
   countdown = setInterval(step, 1000); step();
@@ -660,7 +688,7 @@ function closeRoom(){placingPower=false;clonePlacement=false;$("traitorPanel").h
   clearInterval(room.timer); clearInterval(countdown); countdown = null;
   $('sheet').hidden = true;
   room.client.end();
-  room = null; syncDeadline(); keepAwake(); delete $('startTitle').dataset.done; toast(''); save();
+  room = null; fxSnapshot=null; syncDeadline(); keepAwake(); delete $('startTitle').dataset.done; toast(''); save();
 }
 async function leave(){if(!confirm('Leave this room? The match can continue without you.'))return;wire(room,'leave');closeRoom();show('menu');}
 /* ---------- screen events ---------- */
@@ -1025,7 +1053,7 @@ function drawGame(){
 
   $('gRole').textContent = out ? (p.st === 'out' ? 'Out of zone' : 'Caught') : hider ? 'Hider' : 'Hunter';
   $('gRole').className = 'pill ' + p.role;
-  $('gClock').textContent = clock(hiding ? head - el : head + z.mins * 60e3 - el);
+  $('gClock').textContent = clock(hiding ? head - el : head + z.mins * 60e3 - el); $('hud').classList.toggle('urgent',!hiding&&head+z.mins*60000-el<=30000);
   const left = s.players.filter(q => q.role !== 'h' && q.st === 'in').length;
   let info = hiding ? (hider ? 'Head start: go and hide' : 'Head start: wait here') : left + (left === 1 ? ' hider' : ' hiders') + ' still free';
   if (!hiding && z.ping > 0) info += ', ping in ' + clock(head + (Math.floor((el - head) / (z.ping * 60e3)) + 1) * z.ping * 60e3 - el);
@@ -1180,8 +1208,8 @@ $('guideModes').replaceChildren(...Object.entries(modeLabels).map(([k,n])=>{cons
 $('guideLegend').innerHTML=legendData.map(([c,n])=>`<span class="legend-chip" style="--chip:${c}"><i></i>${n}</span>`).join('');
 function careerText(){const c=readLocal('scatter-career');return `${c.games||0} completed matches · ${c.wins||0} wins · ${c.games?Math.round(100*(c.wins||0)/c.games):0}% win rate · ${((c.distance||0)/1000).toFixed(2)} km recorded`;}
 $('guideOpen').onclick=()=>show('guide');$('guideClose').onclick=()=>show('menu');$('prefsClose').onclick=()=>show('menu');
-$('prefsOpen').onclick=()=>{$('prefVibrate').checked=prefs.vibrate;$('prefWake').checked=prefs.wake;$('prefMap').value=prefs.map;$('careerSummary').textContent=careerText();show('prefs');};
-for(const [id,k] of [['prefVibrate','vibrate'],['prefWake','wake'],['prefMap','map']])$(id).onchange=()=>{prefs[k]=$(id).type==='checkbox'?$(id).checked:$(id).value;writeLocal('scatter-prefs',prefs);};
+$('prefsOpen').onclick=()=>{$('prefSound').checked=prefs.sound;$('prefMotion').checked=prefs.motion;$('prefVibrate').checked=prefs.vibrate;$('prefWake').checked=prefs.wake;$('prefMap').value=prefs.map;$('careerSummary').textContent=careerText();show('prefs');};
+for(const [id,k] of [['prefSound','sound'],['prefMotion','motion'],['prefVibrate','vibrate'],['prefWake','wake'],['prefMap','map']])$(id).onchange=()=>{prefs[k]=$(id).type==='checkbox'?$(id).checked:$(id).value;writeLocal('scatter-prefs',prefs);if(k==='sound'){if(prefs.sound){fxUnlock();}else fxSilence();}if(k==='motion')fxMotion();};
 $('clearCareer').onclick=()=>{if(confirm('Reset personal records on this device?')){writeLocal('scatter-career',{});$('careerSummary').textContent=careerText();}};
 var resultText='';
 function finishPolish(s,p){window.scatterRecord?.(s,p);$('ended').style.setProperty('--winner',s.winner==='draw'||!s.winner?'#d3fa65':roleColor(s.winner));$('resultEyebrow').textContent=modeLabels[s.set.mode]+' · '+(s.winner?'Match complete':'Round stopped');resultText='Scatter · '+modeLabels[s.set.mode]+' · '+$('winTitle').textContent+' · '+clock(Math.max(0,s.el-s.set.head*60000))+' played';if(p&&s.winner){const c=readLocal('scatter-career'),key=room.code+':'+s.startAt;const keys=Array.isArray(c.keys)?c.keys:[];if(!keys.includes(key)){const win=s.winner!=='draw'&&(s.set.mode==='traitor'?traitorWin(s,p):s.set.mode==='jail'?p.base===s.winner:p.role===s.winner&&p.st==='in');c.games=(c.games||0)+1;c.wins=(c.wins||0)+Number(win);c.distance=(c.distance||0)+(p.distance||0);c.keys=[...keys.slice(-199),key];writeLocal('scatter-career',c);}}$('resultCareer').textContent=careerText();}
