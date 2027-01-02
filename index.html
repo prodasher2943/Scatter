@@ -205,7 +205,7 @@ button{border-radius:12px;font-size:16px;color:#17200b;min-height:44px;transitio
     <input id="name" class="field" maxlength="14" autocomplete="nickname" placeholder="What friends call you">
     <button>Continue as guest</button>
     <p class="msg" id="loginMsg" role="alert"></p>
-    <p style="font-size:13px;text-align:center">Version 19.4. Every phone should show the same number.</p>
+    <p style="font-size:13px;text-align:center">Version 20.0. Every phone should show the same number.</p>
   </form>
 </main>
 
@@ -222,11 +222,11 @@ button{border-radius:12px;font-size:16px;color:#17200b;min-height:44px;transitio
     </div>
     <button id="joinBtn" class="ghost" disabled>Join room</button>
   </form>
-  <p class="msg" id="menuMsg" role="alert"></p><div class="dashboard-tools"><button class="ghost" id="guideOpen">How to play <span>↗</span></button><button class="ghost" id="prefsOpen">Settings <span>↗</span></button></div><p class="credit">Made by Harshit Maurya · V19.4.1</p><p class="credit">Play outdoors in safe, accessible areas.</p>
+  <p class="msg" id="menuMsg" role="alert"></p><div class="dashboard-tools"><button class="ghost" id="guideOpen">How to play <span>↗</span></button><button class="ghost" id="prefsOpen">Settings <span>↗</span></button></div><p class="credit">Made by Harshit Maurya · V20.0</p><p class="credit">Play outdoors in safe, accessible areas.</p>
 </main>
 
 <main id="account" class="screen"><header><h2>Account</h2><button id="accountBack" class="text">Back</button></header><p id="accountNotice" role="status" aria-live="polite"></p><div id="accountAuth"><div class="authintro"><h2 id="authTitle">Welcome back.</h2><p>Find your friends. Get into the game.</p></div><button id="accountGoogle" type="button">G · Continue with Google</button><div class="authdivider">or use your email</div><form id="accountForm"><label for="accountEmail">Email</label><input class="field" id="accountEmail" type="email" autocomplete="email" required maxlength="254"><label for="accountPassword">Password</label><div class="authrow"><input class="field" id="accountPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="128"><button type="button" class="ghost" id="passwordToggle" aria-label="Show password">Show</button></div><button id="accountSubmit">Log in</button></form><button class="ghost" id="accountSwitch">Create account instead</button><button class="text" id="accountReset">Forgot password?</button></div><section id="accountSummary" hidden><strong id="profileLabel"></strong><p id="ownStats">Loading match records…</p><button id="editProfile" class="ghost">Edit username</button></section><form id="accountProfile" hidden><label for="accountUsername">Unique username (3–14 letters, digits or underscores)</label><input class="field" id="accountUsername" required minlength="3" maxlength="14" pattern="[a-zA-Z0-9_]{3,14}" autocomplete="nickname"><button>Save profile</button></form><form id="accountRecovery" hidden><label for="newPassword">New password</label><input class="field" id="newPassword" type="password" minlength="8" maxlength="128" required autocomplete="new-password"><button>Update password</button></form><button id="accountLogout" class="ghost" hidden>Log out</button><button id="accountRetry" class="ghost">Retry connection</button><p>Play as a guest anytime. Accounts unlock friends; New match records sync when signed in.</p></main><main id="friends" class="screen"><header><h2>Friends</h2><button id="friendsBack" class="text">Done</button></header><p>Find your crew by username.</p><div id="friendDetail" hidden></div><section id="inbox"></section><button id="rankOpen" class="ghost" type="button">Crew leaderboard</button><div id="rankList" hidden></div><form id="friendAdd"><input id="friendName" class="field" placeholder="Username" required maxlength="14" autocomplete="off" aria-label="Friend username"><button>Add</button></form><p id="friendNotice" role="status" aria-live="polite"></p><div class="socialhead"><h3>Your crew</h3><button id="friendRefresh" class="text">Refresh ↻</button></div><div id="friendsList"></div></main>
-<main id="guide" class="screen"><header><h2>How to play</h2><button class="text" id="guideClose">Done</button></header><p>Choose a safe public play area. Agree on gentle tags, never chase into traffic or private property. Stop if conditions become unsafe.</p><div id="guideModes"></div><h3>Getting started</h3><p>Create a room, invite friends with a code or QR, enable precise GPS and choose your teams. Keep Scatter open during the match. Internet is required. Locations and recorded routes are shared with room participants as needed for gameplay and replay.</p><h3>Map key</h3><div id="guideLegend"></div><p>Last-seen markers are snapshots, not live positions. GPS can be inaccurate. Never use the map as a substitute for looking around.</p></main><main id="prefs" class="screen"><header><h2>Settings</h2><button class="text" id="prefsClose">Done</button></header><h3>On this device</h3><label class="opt">Proximity vibration<input type="checkbox" id="prefVibrate"></label><label class="opt">Keep screen awake<input type="checkbox" id="prefWake"></label><label class="opt">Map appearance<select id="prefMap"><option value="room">Use room setting</option><option value="standard">Standard</option><option value="night">Night</option><option value="satellite">Satellite</option></select></label><p>Preferences are saved on this browser. Disabling wake lock can interrupt GPS and multiplayer when your phone locks.</p><h3>Personal records</h3><p id="careerSummary"></p><button class="ghost" id="clearCareer">Reset local records</button><h3>About Scatter</h3><p>Version 19.4 · Made by Harshit Maurya. Internet and GPS required. Independent game rooms are hosted on Cloudflare. Accounts optional. Multiplayer uses private game rooms.</p></main><main id="lobby" class="screen">
+<main id="guide" class="screen"><header><h2>How to play</h2><button class="text" id="guideClose">Done</button></header><p>Choose a safe public play area. Agree on gentle tags, never chase into traffic or private property. Stop if conditions become unsafe.</p><div id="guideModes"></div><h3>Getting started</h3><p>Create a room, invite friends with a code or QR, enable precise GPS and choose your teams. Keep Scatter open during the match. Internet is required. Locations and recorded routes are shared with room participants as needed for gameplay and replay.</p><h3>Map key</h3><div id="guideLegend"></div><p>Last-seen markers are snapshots, not live positions. GPS can be inaccurate. Never use the map as a substitute for looking around.</p></main><main id="prefs" class="screen"><header><h2>Settings</h2><button class="text" id="prefsClose">Done</button></header><h3>On this device</h3><label class="opt">Proximity vibration<input type="checkbox" id="prefVibrate"></label><label class="opt">Keep screen awake<input type="checkbox" id="prefWake"></label><label class="opt">Map appearance<select id="prefMap"><option value="room">Use room setting</option><option value="standard">Standard</option><option value="night">Night</option><option value="satellite">Satellite</option></select></label><p>Preferences are saved on this browser. Disabling wake lock can interrupt GPS and multiplayer when your phone locks.</p><h3>Personal records</h3><p id="careerSummary"></p><button class="ghost" id="clearCareer">Reset local records</button><h3>About Scatter</h3><p>Version 20.0 · Made by Harshit Maurya. Internet and GPS required. Independent game rooms are hosted on Cloudflare. Accounts optional. Multiplayer uses private game rooms.</p></main><main id="lobby" class="screen">
   <header><span class="brand">Scatter</span><button class="text" id="leaveBtn">Leave room</button></header>
   <p>Room code</p>
   <button id="codeBtn" aria-label="Copy room code"></button>
@@ -333,7 +333,7 @@ button{border-radius:12px;font-size:16px;color:#17200b;min-height:44px;transitio
 <script>
 'use strict';
 // Free public message relays, fine for a prototype. Codes starting 1-5 use the first, 6-9 the second.
-const VERSION = 195;
+const VERSION = 200;
 const MIN_PLAYERS = 3, MAX_PLAYERS = 12, AWAY_MS = 12000, ROOM_LIFE = 3 * 60 * 60e3;
 const COLOURS = ['#ffc46b','#8fd3ff','#ffa8c5','#a5e6b0','#c8b6ff','#ff9c8f','#7fe0d6','#e9e28a'];
 
@@ -383,7 +383,7 @@ const enc = new TextEncoder(), dec = new TextDecoder();
 const SERVER='wss://scatter-server.prodasher2943.workers.dev';
 function wire(r,type,data={}){if(r?.client.connected&&r.client.ws?.readyState===1){try{r.client.ws.send(JSON.stringify({type,...data}));}catch{r.client.ws.close();}}}
 function secret(){let k=localStorage.getItem('scatter-v15-secret');if(!k){k=crypto.randomUUID()+crypto.randomUUID();localStorage.setItem('scatter-v15-secret',k);}return k;}
-async function connectRoom(code,create=false){if(busy)return;setBusy(true,create?'create':'join');const r={code,host:false,state:null,pos:{},chat:[],unread:0,heard:Date.now(),client:{connected:false},closed:false};let retry=0,timer,dialing=false;const c=r.client;c.end=()=>{r.closed=true;clearTimeout(timer);c.ws?.close();};c.reconnect=()=>{if(!r.closed&&(!c.ws||c.ws.readyState>1)){clearTimeout(timer);dial();}};async function dial(){if(r.closed||dialing||c.ws?.readyState===0||c.ws?.readyState===1)return;dialing=true;let token=null;try{token=await window.scatterToken?.();}catch{dialing=false;if(!r.state){c.end();fail('Account connection failed. Retry.');return;}timer=setTimeout(dial,3000);return;}dialing=false;if(r.closed)return;const ws=c.ws=new WebSocket(SERVER+'/room/'+code);const timeout=setTimeout(()=>ws.close(),12000);ws.onopen=()=>ws.send(JSON.stringify({type:'join',create:create&&!r.state,name:me.name,secret:secret(),token,version:VERSION}));ws.onmessage=e=>{if(c.ws!==ws||r.closed)return;let d;try{d=JSON.parse(e.data);}catch{return;}if(d.type==='error'){if(!r.state){c.end();fail(d.message);}else if(/Room expired|Room not found|Old room|removed/i.test(d.message)){c.end();closeRoom();show('menu');fail(d.message);}else toast(d.message);return;}if(d.type==='removed'){c.end();if(room===r)closeRoom();fail(d.message);return;}if(d.type==='voiceToken'||d.type==='voiceError'){voiceMessage(d,r);return;}if(d.type==='chat'){if(room!==r)return;r.chat.push(d.message);if(r.chat.length>100)r.chat.shift();if($('sheet').hidden)r.unread++;drawChat();return;}if(d.type!=='state')return;clearTimeout(timeout);retry=0;c.connected=true;const first=!r.state,oldRound=r.state?.round;r.state=d.state;r.host=d.owner===d.id;me.id=d.id;r.power=d.power;r.traitor=d.traitor;if(oldRound!==d.state.round){clonePlacement=false;$("traitorPanel").hidden=true;}r.pos=d.pos;for(const q of Object.values(r.pos))q.seen+=Date.now()-d.state.ts;r.ping=d.ping;r.warmth=d.warmth;r.heard=Date.now();r.startAt=Date.now()-(d.state.el||0);if(d.state.phase==='lobby')delete $('startTitle').dataset.done;if(oldRound!==d.state.round){r.chat=[];r.taggedRound=0;r.jailRequest=null;r.areaRequest=null;}if(first){$('invitePanel').hidden=true;$('invitePanel').replaceChildren();room=r;known=new Set();settingsOpen=false;setBusy(false);$('codeInput').value='';drawCode();startGeo();r.timer=setInterval(beat,2000);history.replaceState(null,'',location.pathname);}save();render();};ws.onclose=e=>{clearTimeout(timeout);if(c.ws!==ws)return;if(e.code===4001){c.end();if(room===r)closeRoom();fail('Room opened on another tab or device.');return;}c.connected=false;voiceStop(false);if(r.closed)return;if(!r.state&&retry>=3){c.end();fail('Server unavailable. Try again.');return;}if(room===r)render();timer=setTimeout(dial,Math.min(10000,1000*2**Math.min(retry++,3)));};ws.onerror=()=>ws.close();}dial();}
+async function connectRoom(code,create=false){if(busy)return;setBusy(true,create?'create':'join');const r={code,host:false,state:null,pos:{},chat:[],unread:0,heard:Date.now(),client:{connected:false},closed:false};let retry=0,timer,dialing=false;const c=r.client;c.end=()=>{r.closed=true;clearTimeout(timer);c.ws?.close();};c.restart=()=>{if(r.closed)return;clearTimeout(timer);const old=c.ws;c.ws=null;c.connected=false;voiceStop(false);old?.close();dial();};c.reconnect=()=>{if(!r.closed&&(!c.ws||c.ws.readyState>1)){clearTimeout(timer);dial();}};async function dial(){if(r.closed||dialing||c.ws?.readyState===0||c.ws?.readyState===1)return;dialing=true;let token=null;try{token=await window.scatterToken?.();}catch{dialing=false;if(!r.state){c.end();fail('Account connection failed. Retry.');return;}timer=setTimeout(dial,3000);return;}dialing=false;if(r.closed)return;const ws=c.ws=new WebSocket(SERVER+'/room/'+code);const timeout=setTimeout(()=>{if(c.ws===ws){if(c.connected)c.restart();else ws.close();}},12000);ws.onopen=()=>ws.send(JSON.stringify({type:'join',create:create&&!r.state,name:me.name,secret:secret(),token,version:VERSION}));ws.onmessage=e=>{if(c.ws!==ws||r.closed)return;let d;try{d=JSON.parse(e.data);}catch{return;}if(d.type==='error'){if(!r.state){c.end();fail(d.message);}else if(/Room expired|Room not found|Old room|removed/i.test(d.message)){c.end();closeRoom();show('menu');fail(d.message);}else toast(d.message);return;}if(d.type==='removed'){c.end();if(room===r)closeRoom();fail(d.message);return;}if(d.type==='voiceToken'||d.type==='voiceError'){voiceMessage(d,r);return;}if(d.type==='chat'){if(room!==r)return;r.chat.push(d.message);if(r.chat.length>100)r.chat.shift();if($('sheet').hidden)r.unread++;drawChat();return;}if(d.type!=='state')return;clearTimeout(timeout);retry=0;if(!c.connected)lastPos=-Infinity;c.connected=true;const first=!r.state,oldRound=r.state?.round;if(oldRound===d.state.round&&d.state.phase==='ended'&&!Object.hasOwn(d.state,'replay'))d.state.replay=r.state?.replay;r.state=d.state;r.host=d.owner===d.id;me.id=d.id;r.power=d.power;r.traitor=d.traitor;if(oldRound!==d.state.round){clonePlacement=false;$("traitorPanel").hidden=true;}r.pos=d.pos;for(const q of Object.values(r.pos))q.seen+=Date.now()-d.state.ts;r.ping=d.ping;r.warmth=d.warmth;r.heard=Date.now();r.startAt=Date.now()-(d.state.el||0);if(d.state.phase==='lobby')delete $('startTitle').dataset.done;if(oldRound!==d.state.round){r.chat=[];r.taggedRound=0;r.jailRequest=null;r.areaRequest=null;}if(first){$('invitePanel').hidden=true;$('invitePanel').replaceChildren();room=r;known=new Set();settingsOpen=false;setBusy(false);$('codeInput').value='';drawCode();startGeo();r.timer=setInterval(beat,2000);history.replaceState(null,'',location.pathname);}save();render();};ws.onclose=e=>{clearTimeout(timeout);if(c.ws!==ws)return;if(e.code===4001){c.end();if(room===r)closeRoom();fail('Room opened on another tab or device.');return;}c.connected=false;voiceStop(false);if(r.closed)return;if(!r.state&&retry>=3){c.end();fail('Server unavailable. Try again.');return;}if(room===r)render();timer=setTimeout(dial,Math.min(10000,1000*2**Math.min(retry++,3)));};ws.onerror=()=>{if(c.ws===ws)ws.close();};}dial();}
 
 /* ---------- keeping every phone on the same version ---------- */
 function wrongVersion(theirs){
@@ -416,7 +416,7 @@ function fail(text){ setBusy(false); $('menuMsg').textContent = text; show('menu
 
 function createRoom(){return connectRoom(String(randomInt(100000,999999)),true);}
 function joinRoom(code){return connectRoom(code);}
-function beat(){if(!room)return;if(room.client.connected&&Date.now()-room.heard>12000){room.client.ws.close();return;}if(!room.client.connected)room.client.reconnect();sendPos();wire(room,'beat');render();}
+function beat(){if(!room)return;if(room.client.connected&&Date.now()-room.heard>12000){room.client.restart();return;}if(!room.client.connected)room.client.reconnect();refreshGeo();sendPos();wire(room,'beat');render();}
 function publish(){} // clients never publish authoritative state
 function send(r,sub,d){if(d.want)wire(r,'role',{id:me.id,role:d.want});}
 
@@ -680,7 +680,7 @@ document.addEventListener('visibilitychange', () => {
   
   if(Date.now()-room.heard>12000&&room.client.connected)room.client.ws.close();
   keepAwake(); beat();
-  lastPos = 0; sendPos();
+  lastPos = -Infinity; sendPos();
 });
 window.addEventListener('online', () => { if (room) { if (!room.client.connected && !room.client.reconnecting) room.client.reconnect(); else beat(); } });
 window.addEventListener('offline', () => { if (room) render(); });
@@ -764,7 +764,8 @@ function restoreRoom(){if(!room&&!busy&&saved.code&&Date.now()-saved.at<ROOM_LIF
 'use strict';
 /* ======================= the round ======================= */
 const HOT = 30, WARM = 80, SHOW_OUT = 30e3, KILL_OUT = 120e3;
-let fix = null, geoError = '', watchId = null, lastPos = 0, jumps = 0;
+let fix = null, geoError = '', watchId = null, lastPos = -Infinity, jumps = 0, geoPending=false, geoRequestAt=0, lastMeasured=null, lastFixMono=0;
+function refreshGeo(){if(!navigator.geolocation||geoPending||performance.now()-geoRequestAt<4000||(fix&&performance.now()-lastFixMono<4000))return;geoPending=true;geoRequestAt=performance.now();navigator.geolocation.getCurrentPosition(p=>{geoPending=false;onFix(p);},()=>{geoPending=false;},{enableHighAccuracy:true,maximumAge:0,timeout:8000});}
 function startGeo(){
   if (watchId !== null || !navigator.geolocation) return;
   watchId = navigator.geolocation.watchPosition(onFix, e => {
@@ -785,22 +786,23 @@ function retryGeo(){
 }
 function onFix(p){
   const c = p.coords, now = Date.now(), next = [c.latitude, c.longitude], unknown = !Number.isFinite(c.accuracy)||c.accuracy<0, acc = unknown?1000:Math.min(c.accuracy,100000);
-  const measured=Number(p.timestamp);if(!Number.isFinite(measured)||now-measured>15000||measured>now+2000||!next.every(Number.isFinite)||measured<=(fix?.at||0))return;
+  const measured=Number(p.timestamp);if(!next.every(Number.isFinite)||Math.abs(next[0])>85||Math.abs(next[1])>180||(Number.isFinite(measured)&&measured===lastMeasured))return;
   geoError = '';
-  if (!fix || now - fix.at > 15000) fix = {p: next, acc, unknown, at: measured};
+  if (!fix || now - fix.at > 15000) fix = {p: next, acc, unknown, at: now};
   else {
     const d = metres(fix.p, next), dt = Math.max(1, (now - fix.at) / 1000);
     if (d > acc + fix.acc && d / dt > 12 && ++jumps < 3) return;    // impossible jump
     jumps = 0;
     // trust the new reading more when it is precise or when we are clearly moving
     const w = d > Math.max(8, acc) ? 1 : Math.min(1, Math.max(.25, fix.acc * fix.acc / (Math.max(1,fix.acc * fix.acc + acc * acc)) * 1.3));
-    fix = {p: [fix.p[0] + (next[0] - fix.p[0]) * w, fix.p[1] + (next[1] - fix.p[1]) * w], acc, unknown, at: measured};
+    fix = {p: [fix.p[0] + (next[0] - fix.p[0]) * w, fix.p[1] + (next[1] - fix.p[1]) * w], acc, unknown, at: now};
   }
+  lastMeasured=Number.isFinite(measured)?measured:null;lastFixMono=performance.now();
   if (!compassSeen && c.speed > 1 && c.heading >= 0) setHeading(c.heading);
   
   sendPos();
 }
-function sendPos(){if(!room?.client.connected||!fix||Date.now()-fix.at>15000||Date.now()-lastPos<1000)return;lastPos=Date.now();wire(room,'pos',{p:fix.p,a:fix.unknown?null:fix.acc,age:Math.max(0,Date.now()-fix.at)});}
+function sendPos(){if(!room?.client.connected||!fix||performance.now()-lastFixMono>15000||performance.now()-lastPos<1000)return;lastPos=performance.now();wire(room,'pos',{p:fix.p,a:fix.unknown?null:fix.acc,age:Math.max(0,performance.now()-lastFixMono)});}
 /* ---------- compass ---------- */
 let heading = null, compassSeen = false, facing = true, follow = true;
 function setHeading(h){
@@ -950,18 +952,18 @@ function turnMap(){ /* animation loop handles bearing */ }
 let visualFrame=0, visualTime=0, camera=null, arrowAngle=null;
 const targets=new Map();
 const angleDelta=(a,b)=>((b-a+540)%360)-180;
-function targetLayer(key,l,pt){targets.set(key,{l,pt});}
+function targetLayer(key,l,pt){const old=targets.get(key);if(old?.l===l&&old.pt[0]===pt[0]&&old.pt[1]===pt[1])return;const a=l.getLatLng(),now=performance.now();targets.set(key,{l,pt,from:[a.lat,a.lng],start:now,duration:old?.l===l?Math.max(300,Math.min(2200,now-old.start)):1000});}
 function animateMap(t){
   requestAnimationFrame(animateMap);
   const dt=Math.min(50,t-(visualTime||t)); visualTime=t;
   if(!gmap || !$('game').classList.contains('on') || room?.state.phase!=='started'){camera=null;arrowAngle=null;return;}
-  const k=1-Math.exp(-dt/180), b=facing&&follow&&heading!==null?(360-heading)%360:0;
+  const k=1-Math.exp(-dt/180), b=!follow?gmap.getBearing():facing&&heading!==null?(360-heading)%360:0;
   const current=gmap.getBearing(), delta=angleDelta(current,b);
   if(Math.abs(delta)>.08) gmap.setBearing((current+delta*k+360)%360);
   const desired=(heading||0)+gmap.getBearing();
   arrowAngle=arrowAngle===null?desired:arrowAngle+angleDelta(arrowAngle,desired)*k;
   $('myArrow')?.style.setProperty('transform',`rotate(${arrowAngle}deg)`);
-  for(const [key,v] of targets){if(layers.get(key)!==v.l){targets.delete(key);continue;}const a=v.l.getLatLng();const d=metres([a.lat,a.lng],v.pt);if(d>.08)v.l.setLatLng([a.lat+(v.pt[0]-a.lat)*k,a.lng+(v.pt[1]-a.lng)*k]);}
+  for(const [key,v] of targets){if(layers.get(key)!==v.l){targets.delete(key);continue;}const f=Math.max(0,Math.min(1,(t-v.start)/v.duration));if(f<1||!v.done){v.l.setLatLng([v.from[0]+(v.pt[0]-v.from[0])*f,v.from[1]+(v.pt[1]-v.from[1])*f]);v.done=f===1;}}
   if(follow&&fix&&gzoom&&!gmap._animatingZoom){const c=gmap.getCenter();const d=metres([c.lat,c.lng],fix.p);if(d>.15)gmap.panTo([c.lat+(fix.p[0]-c.lat)*k,c.lng+(fix.p[1]-c.lng)*k],{animate:false});}
 }
 requestAnimationFrame(animateMap);
